@@ -37,6 +37,14 @@ describe('validateContent — exercises.json and picture defects', () => {
       `${AT}.cue: expected a non-empty string, found ""`,
     ],
     [
+      'a load that is not an allowed value', [...LEG_PRESS, 'load'], 'heavy',
+      `${AT}.load: expected one of "light", found "heavy"`,
+    ],
+    [
+      'an empty load', [...LEG_PRESS, 'load'], '',
+      `${AT}.load: expected one of "light", found ""`,
+    ],
+    [
       'an exercise with three pictures', [...LEG_PRESS, 'pictures'], ['a.webp', 'b.webp', 'c.webp'],
       `${AT}.pictures: expected a list of up to two picture files, found ["a.webp","b.webp","c.webp"]`,
     ],
@@ -66,6 +74,10 @@ describe('validateContent — exercises.json and picture defects', () => {
     ],
   ])('rejects %s', (_defect, path, value, problem) => {
     expect(validateContent(contentWith([path, value]))).toEqual([problem])
+  })
+
+  it('accepts an exercise marked light', () => {
+    expect(validateContent(contentWith([[...LEG_PRESS, 'load'], 'light']))).toEqual([])
   })
 
   it('passes two different pictures, even ones whose names differ only in the extension', () => {

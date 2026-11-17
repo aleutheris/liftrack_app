@@ -68,6 +68,12 @@ describe('decodePlan', () => {
     expect(workoutTwo?.prescriptions[0]?.exercise).not.toHaveProperty('cue')
   })
 
+  it('keeps load where the content marks an exercise light, and leaves it out elsewhere', () => {
+    const marked = decodePlan({ ...catalogue, 'leg-press': { ...catalogue['leg-press']!, load: 'light' } }, plan, pictureUrl)
+    expect(marked.workouts[0]?.prescriptions[0]?.exercise.load).toBe('light')
+    expect(workoutOne?.prescriptions[0]?.exercise).not.toHaveProperty('load')
+  })
+
   // Photos arrive one at a time, so a slot may be empty; the page shows it as missing.
   it.each<[said: string, pictures: string[] | undefined, slots: unknown[]]>([
     ['one picture', ['leg-press-1.webp'], [{ src: '/assets/leg-press-1.webp', alt: 'Leg press — picture 1 of 2' }, null]],

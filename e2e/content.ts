@@ -22,12 +22,15 @@ interface ContentWorkout {
 interface ContentExercise {
   name: string
   cue?: string
+  load?: string
   pictures?: string[]
 }
 
 export interface ExpectedExercise {
   name: string
   cue?: string
+  /** Whether the exercise is marked light, so the page shows its badge. */
+  light: boolean
   sets: string
   reps: string
   prescription: string
@@ -58,6 +61,7 @@ function expectedExercise(row: ContentRow, catalogue: Record<string, ContentExer
   return {
     name: exercise.name,
     cue: exercise.cue,
+    light: exercise.load === 'light',
     sets: String(row.sets),
     reps,
     prescription: `${row.sets} ${counted(row.sets, 'set')} × ${reps} ${counted(max, 'rep')}${per}`,

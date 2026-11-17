@@ -5,10 +5,10 @@ import type { PlannedWorkouts } from '../use-workout-in-fragment'
 // Test fixtures only: the page is checked against a fake source, never the real content.
 
 /** `photos` is how many of the two slots hold a picture; the rest are still to be taken. */
-export function exercise(key: string, name: string, cue?: string, photos: 0 | 1 | 2 = 2): Exercise {
+export function exercise(key: string, name: string, cue?: string, photos: 0 | 1 | 2 = 2, load?: 'light'): Exercise {
   const picture = (slot: 1 | 2) =>
     slot > photos ? null : { src: `/pictures/${key}-${slot}.webp`, alt: `${name} — picture ${slot} of 2` }
-  return { key, name, cue, pictures: [picture(1), picture(2)] }
+  return { key, name, cue, ...(load === undefined ? {} : { load }), pictures: [picture(1), picture(2)] }
 }
 
 export function prescription(

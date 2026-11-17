@@ -137,6 +137,7 @@
   },
   "machine-chest-press": {
     "name": "Machine chest press",
+    "load": "light",
     "group": "chest",
     "cue": "Stop when elbows reach torso level",
     "pictures": [
@@ -145,6 +146,7 @@
   },
   "flat-dumbbell-press": {
     "name": "Flat dumbbell press, partial depth",
+    "load": "light",
     "group": "chest",
     "cue": "Stop at torso level, never let elbows drop below",
     "pictures": [
@@ -161,6 +163,7 @@
   },
   "standing-cable-press": {
     "name": "Standing cable chest press",
+    "load": "light",
     "group": "chest",
     "cue": "Handles start level with your chest, elbows never behind the torso; press straight forward",
     "pictures": [
@@ -225,6 +228,7 @@
   },
   "diverging-seated-row": {
     "name": "Diverging seated row machine",
+    "load": "light",
     "group": "back",
     "cue": "Chest on the pad, upper handles at shoulder height; elbows stop at the ribs",
     "pictures": [
@@ -390,5 +394,76 @@
     "pictures": [
       "single-leg-calf-raise-1.webp", "single-leg-calf-raise-2.webp"
     ]
+  },
+  "machine-shoulder-press": {
+    "name": "Machine shoulder press",
+    "load": "light",
+    "cue": "Seat so your hands start just above your shoulders; press up without locking out",
+    "pictures": ["machine-shoulder-press-1.webp", "machine-shoulder-press-2.webp"]
+  },
+  "abdominal-crunch-machine": {
+    "name": "Abdominal crunch machine",
+    "load": "light",
+    "group": "core",
+    "cue": "Upper back against the rest; curl the ribs toward the hips",
+    "pictures": ["abdominal-crunch-machine-1.webp", "abdominal-crunch-machine-2.webp"]
+  },
+  "seated-back-extension-machine": {
+    "name": "Seated back extension machine",
+    "group": "back",
+    "cue": "Knees slightly bent, back support at shoulder-blade height; pull pin sets the start",
+    "pictures": ["seated-back-extension-machine-1.webp", "seated-back-extension-machine-2.webp"]
+  },
+  "decline-barbell-bench-press": {
+    "name": "Decline barbell bench press",
+    "load": "light",
+    "group": "chest",
+    "cue": "Head low; stop with your elbows level with your torso, set the safety arms to match, or use a spotter",
+    "pictures": ["decline-barbell-bench-press-1.webp", "decline-barbell-bench-press-2.webp"]
+  },
+  "flat-barbell-bench-press": {
+    "name": "Flat barbell bench press",
+    "load": "light",
+    "group": "chest",
+    "cue": "Shoulder blades pinched; stop with your elbows level with your torso, set the safety arms to match, or use a spotter",
+    "pictures": ["flat-barbell-bench-press-1.webp", "flat-barbell-bench-press-2.webp"]
+  },
+  "incline-barbell-bench-press": {
+    "name": "Incline barbell bench press",
+    "load": "light",
+    "group": "chest",
+    "cue": "Head high; stop with your elbows level with your torso, set the safety arms to match, or use a spotter",
+    "pictures": ["incline-barbell-bench-press-1.webp", "incline-barbell-bench-press-2.webp"]
+  },
+  "plate-loaded-incline-chest-press": {
+    "name": "Plate-loaded incline chest press",
+    "load": "light",
+    "group": "chest",
+    "cue": "Fixed path angled up about 30°; stop with your elbows level with your torso",
+    "pictures": ["plate-loaded-incline-chest-press-1.webp", "plate-loaded-incline-chest-press-2.webp"]
+  },
+  "dumbbell-side-bend": {
+    "name": "Dumbbell side bend",
+    "group": "core",
+    "cue": "Heavy dumbbell in one hand, the other hand free; bend straight sideways, no twist, no swing",
+    "pictures": ["dumbbell-side-bend-1.webp", "dumbbell-side-bend-2.webp"]
+  },
+  "side-bend-45-bench": {
+    "name": "Side bend on the 45° bench",
+    "group": "core",
+    "cue": "Lie sideways on the bench, hips on the pad, feet braced; plate held on your chest; lower the top shoulder toward the floor, then lift to straight",
+    "pictures": ["side-bend-45-bench-1.webp", "side-bend-45-bench-2.webp"]
+  },
+  "dumbbell-shrug": {
+    "name": "Dumbbell shrug",
+    "group": "shoulder-health",
+    "cue": "Arms hang straight at your sides; lift the shoulders straight up toward the ears, pause, lower slowly; no rolling",
+    "pictures": ["dumbbell-shrug-1.webp", "dumbbell-shrug-2.webp"]
+  },
+  "seated-row-scapular-retraction": {
+    "name": "Seated row machine, scapular retraction",
+    "group": "shoulder-health",
+    "cue": "Chest on the pad, arms stay straight; only pull the shoulder blades together, hold a second, release",
+    "pictures": ["seated-row-scapular-retraction-1.webp", "seated-row-scapular-retraction-2.webp"]
   }
 }

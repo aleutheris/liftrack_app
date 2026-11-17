@@ -1,4 +1,5 @@
 import { expected, isObject, isSlug, isText, unknownFields, unless } from './json-checks'
+import { LOADS } from './raw-content'
 
 /** Picture file name in content/pictures/ → size in bytes, or null where the size cannot be read. */
 export type PictureSizes = ReadonlyMap<string, number | null>
@@ -78,12 +79,16 @@ function validateExercise(
   }
   return [
     ...keyProblems,
-    ...unknownFields(location, entry, ['name', 'group', 'cue', 'pictures']),
+    ...unknownFields(location, entry, ['name', 'group', 'cue', 'load', 'pictures']),
     ...unless(isText(entry.name), expected(`${location}.name`, 'a non-empty string', entry.name)),
     ...validateGroupSlug(`${location}.group`, entry.group, groupSlugs),
     ...unless(
       entry.cue === undefined || isText(entry.cue),
       expected(`${location}.cue`, 'a non-empty string', entry.cue),
+    ),
+    ...unless(
+      entry.load === undefined || (LOADS as readonly unknown[]).includes(entry.load),
+      expected(`${location}.load`, `one of ${LOADS.map((load) => JSON.stringify(load)).join(', ')}`, entry.load),
     ),
     ...validatePictures(`${location}.pictures`, entry.pictures, pictures),
   ]

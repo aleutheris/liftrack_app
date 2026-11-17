@@ -35,6 +35,8 @@ export interface Exercise {
   readonly name: string
   /** One-line coaching cue — `exercise/v1`'s description in the backend shape. */
   readonly cue?: string
+  /** `light`: the page tells the owner to use a very light weight on it. Absent means no badge. */
+  readonly load?: 'light'
   /** Two picture slots, in order; a slot without a photo is shown as missing, not hidden. */
   readonly pictures: readonly [PictureSlot, PictureSlot]
 }

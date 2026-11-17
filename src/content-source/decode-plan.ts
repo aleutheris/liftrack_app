@@ -41,6 +41,7 @@ function decodeExercise(slug: string, raw: RawExercise, pictureUrl: PictureUrl, 
     key: slug,
     name: raw.name,
     ...(raw.cue === undefined ? {} : { cue: raw.cue }),
+    ...(raw.load === undefined ? {} : { load: raw.load }),
     pictures: [picture(0), picture(1)],
   }
 }

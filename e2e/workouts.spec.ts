@@ -18,6 +18,8 @@ async function expectExercise(item: Locator, exercise: ExpectedExercise, isFirst
   await expect(article.getByRole('heading', { level: 2 })).toHaveText(exercise.name)
   const cue = article.getByTestId('cue')
   await (exercise.cue ? expect(cue).toHaveText(exercise.cue) : expect(cue).toHaveCount(0))
+  const load = article.getByTestId('load')
+  await (exercise.light ? expect(load).toHaveText('Light weight only') : expect(load).toHaveCount(0))
   await expect(article.getByTestId('prescription')).toHaveText(exercise.prescription)
   await expect(article.getByTestId('sets')).toHaveText(exercise.sets)
   await expect(article.getByTestId('reps')).toHaveText(exercise.reps)

@@ -3,6 +3,9 @@
 
 export const PER_SIDES = ['leg', 'arm', 'side'] as const
 
+/** The values of an exercise's optional `load` (ICR-260006); only `light` so far. */
+export const LOADS = ['light'] as const
+
 /** A single rep count, or a `{ min, max }` range. */
 export type RawReps = number | { readonly min: number; readonly max: number }
 
@@ -12,6 +15,8 @@ export interface RawExercise {
   /** A slug of content/exercise-groups.json; absent until the exercise is classified. */
   readonly group?: string
   readonly cue?: string
+  /** `light` shows a "Light weight only" badge by the name (ICR-260006); absent means no badge. */
+  readonly load?: (typeof LOADS)[number]
   /** Up to two file names in content/pictures/, in order; absent until a photo is added. */
   readonly pictures?: readonly string[]
 }

@@ -20,6 +20,15 @@ describe('ExerciseCard', () => {
     expect(screen.queryByTestId('cue')).not.toBeInTheDocument()
   })
 
+  it('shows a light-weight badge when the exercise is marked light, and none otherwise', () => {
+    const marked = exercise('press', 'Machine chest press', undefined, 2, 'light')
+    const { unmount } = render(<ExerciseCard prescription={prescription(marked, 4, 10)} eager />)
+    expect(screen.getByTestId('load')).toHaveTextContent('Light weight only')
+    unmount()
+    render(<ExerciseCard prescription={prescription(legPress, 4, 10)} eager />)
+    expect(screen.queryByTestId('load')).not.toBeInTheDocument()
+  })
+
   // The owner adds photos one at a time, and a workout must never wait for them.
   it.each<[photos: 0 | 1 | 2, missing: string[]]>([
     [2, []],

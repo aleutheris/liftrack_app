@@ -12,6 +12,11 @@ export function ExerciseCard({ prescription, eager }: ExerciseCardProps) {
   return (
     <article className="exercise">
       <h2 className="exercise__name">{exercise.name}</h2>
+      {exercise.load === 'light' && (
+        <p className="exercise__load" data-testid="load">
+          Light weight only
+        </p>
+      )}
       <PrescriptionLine prescription={prescription} />
       {exercise.cue && (
         <p className="exercise__cue" data-testid="cue">

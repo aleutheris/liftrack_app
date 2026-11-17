@@ -221,6 +221,8 @@ an exercise, add an entry under a key that is not in the file yet:
   earlier entry, so the content check rejects any key repeated inside one object.
 - `name` — shown above the exercise's pictures.
 - `cue` — optional, one line. Leave the field out rather than leaving it empty.
+- `load` — optional, only `"light"`: the page shows a "Light weight only" badge by the name, for an exercise
+  that is worth doing only with a very light weight (ICR-260006). Leave the field out for no badge.
 - `pictures` — optional: up to two different file names from `content/pictures/`, in the order
   they are shown. Leave the field out until a photo exists; the page shows "Photo 1 missing" in
   that slot and the rest of the workout shows as usual.
@@ -229,7 +231,7 @@ an exercise, add an entry under a key that is not in the file yet:
 workouts; a workout id that is not a slug or is used twice; a workout with no name or no exercises; an
 exercise key that `exercises.json` does not have; sets or reps that are not whole numbers of 1 or
 more; a range whose `min` is above its `max`; a `per` other than leg, arm or side; a key in
-`exercises.json` that is not a slug; an exercise without a name, with more than two pictures or
+`exercises.json` that is not a slug; an exercise with a `load` other than `light`; an exercise without a name, with more than two pictures or
 naming the same picture file twice; an empty cue; a picture file that is missing, too large,
 of the wrong type or not plainly named; a workout whose pictures weigh too much together; any field
 not listed above, so a misspelt key is caught; and any key repeated inside one object, in either
