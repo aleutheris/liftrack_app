@@ -29,7 +29,7 @@
       "name": "Week 1 · Upper 2",
       "exercises": [
         { "exercise": "flat-dumbbell-press", "sets": 4, "reps": 10 },
-        { "exercise": "machine-seated-row", "sets": 4, "reps": 10 },
+        { "exercise": "half-kneeling-cable-row", "sets": 4, "reps": 10, "per": "arm" },
         { "exercise": "seated-back-extension-machine", "sets": 4, "reps": 10 },
         { "exercise": "machine-triceps-extension", "sets": 4, "reps": 10 },
         { "exercise": "rear-delt-fly-machine", "sets": 3, "reps": { "min": 15, "max": 20 } },
@@ -54,7 +54,7 @@
       "exercises": [
         { "exercise": "standing-cable-press", "sets": 4, "reps": 10 },
         { "exercise": "neutral-grip-lat-pulldown", "sets": 4, "reps": 10 },
-        { "exercise": "half-kneeling-cable-row", "sets": 4, "reps": 10, "per": "arm" },
+        { "exercise": "chest-down-dumbbell-row", "sets": 4, "reps": 10 },
         { "exercise": "dumbbell-kickback", "sets": 4, "reps": 10 },
         { "exercise": "dumbbell-shrug", "sets": 4, "reps": 10 },
         { "exercise": "knee-raise", "sets": 4, "reps": 10 }
@@ -77,10 +77,10 @@
       "name": "Week 2 · Upper 2",
       "exercises": [
         { "exercise": "decline-barbell-bench-press", "sets": 4, "reps": 10 },
-        { "exercise": "diverging-seated-row", "sets": 4, "reps": 10 },
+        { "exercise": "half-kneeling-cable-row", "sets": 4, "reps": 10, "per": "arm" },
         { "exercise": "seated-back-extension-machine", "sets": 4, "reps": 10 },
         { "exercise": "cable-pushdown", "sets": 4, "reps": 10 },
-        { "exercise": "machine-shoulder-press", "sets": 4, "reps": 10 },
+        { "exercise": "rear-delt-fly-machine", "sets": 3, "reps": { "min": 15, "max": 20 } },
         { "exercise": "ab-roller", "sets": 4, "reps": 10 }
       ]
     },
@@ -91,8 +91,8 @@
         { "exercise": "back-extension-45", "sets": 4, "reps": 10 },
         { "exercise": "hip-adduction-machine", "sets": 4, "reps": 10 },
         { "exercise": "decline-barbell-bench-press", "sets": 4, "reps": 10 },
-        { "exercise": "diverging-seated-row", "sets": 4, "reps": 10 },
-        { "exercise": "machine-shoulder-press", "sets": 4, "reps": 10 },
+        { "exercise": "half-kneeling-cable-row", "sets": 4, "reps": 10, "per": "arm" },
+        { "exercise": "rear-delt-fly-machine", "sets": 3, "reps": { "min": 15, "max": 20 } },
         { "exercise": "ab-roller", "sets": 4, "reps": 10 }
       ]
     },
@@ -101,10 +101,10 @@
       "name": "Week 3 · Upper 1",
       "exercises": [
         { "exercise": "flat-barbell-bench-press", "sets": 4, "reps": 10 },
-        { "exercise": "neutral-grip-lat-pulldown", "sets": 4, "reps": 10 },
         { "exercise": "chest-down-dumbbell-row", "sets": 4, "reps": 10 },
+        { "exercise": "machine-seated-row", "sets": 4, "reps": 10 },
         { "exercise": "machine-triceps-extension", "sets": 4, "reps": 10 },
-        { "exercise": "rear-delt-fly-machine", "sets": 3, "reps": { "min": 15, "max": 20 } },
+        { "exercise": "cable-external-rotation", "sets": 3, "reps": 15, "per": "arm" },
         { "exercise": "cable-crunch", "sets": 4, "reps": 10 }
       ]
     },
@@ -125,11 +125,11 @@
       "name": "Week 3 · Upper 2",
       "exercises": [
         { "exercise": "incline-barbell-bench-press", "sets": 4, "reps": 10 },
-        { "exercise": "machine-seated-row", "sets": 4, "reps": 10 },
-        { "exercise": "diverging-seated-row", "sets": 4, "reps": 10 },
+        { "exercise": "neutral-grip-lat-pulldown", "sets": 4, "reps": 10 },
+        { "exercise": "half-kneeling-cable-row", "sets": 4, "reps": 10, "per": "arm" },
         { "exercise": "dumbbell-kickback", "sets": 4, "reps": 10 },
-        { "exercise": "cable-external-rotation", "sets": 3, "reps": 15, "per": "arm" },
-        { "exercise": "side-bend-45-bench", "sets": 4, "reps": 10, "per": "side" }
+        { "exercise": "dumbbell-shrug", "sets": 4, "reps": 10 },
+        { "exercise": "dumbbell-side-bend", "sets": 4, "reps": 10, "per": "side" }
       ]
     },
     {
@@ -140,8 +140,8 @@
         { "exercise": "leg-press-calf-raise", "sets": 4, "reps": 10 },
         { "exercise": "hip-adduction-machine", "sets": 4, "reps": 10 },
         { "exercise": "incline-barbell-bench-press", "sets": 4, "reps": 10 },
-        { "exercise": "machine-seated-row", "sets": 4, "reps": 10 },
-        { "exercise": "knee-raise", "sets": 4, "reps": 10 }
+        { "exercise": "neutral-grip-lat-pulldown", "sets": 4, "reps": 10 },
+        { "exercise": "cable-crunch", "sets": 4, "reps": 10 }
       ]
     },
     {
@@ -149,10 +149,10 @@
       "name": "Week 4 · Upper 1",
       "exercises": [
         { "exercise": "plate-loaded-incline-chest-press", "sets": 4, "reps": 10 },
-        { "exercise": "neutral-grip-lat-pulldown", "sets": 4, "reps": 10 },
+        { "exercise": "chest-down-dumbbell-row", "sets": 4, "reps": 10 },
         { "exercise": "seated-back-extension-machine", "sets": 4, "reps": 10 },
         { "exercise": "cable-pushdown", "sets": 4, "reps": 10 },
-        { "exercise": "seated-row-scapular-retraction", "sets": 3, "reps": { "min": 12, "max": 15 } },
+        { "exercise": "rear-delt-fly-machine", "sets": 3, "reps": { "min": 15, "max": 20 } },
         { "exercise": "ab-roller", "sets": 4, "reps": 10 }
       ]
     },
@@ -172,11 +172,11 @@
       "id": "week-4-upper-2",
       "name": "Week 4 · Upper 2",
       "exercises": [
-        { "exercise": "machine-chest-press", "sets": 4, "reps": 10 },
+        { "exercise": "standing-cable-press", "sets": 4, "reps": 10 },
         { "exercise": "half-kneeling-cable-row", "sets": 4, "reps": 10, "per": "arm" },
-        { "exercise": "chest-down-dumbbell-row", "sets": 4, "reps": 10 },
+        { "exercise": "machine-seated-row", "sets": 4, "reps": 10 },
         { "exercise": "machine-triceps-extension", "sets": 4, "reps": 10 },
-        { "exercise": "machine-shoulder-press", "sets": 4, "reps": 10 },
+        { "exercise": "cable-external-rotation", "sets": 3, "reps": 15, "per": "arm" },
         { "exercise": "cable-chop", "sets": 4, "reps": 10, "per": "side" }
       ]
     },
@@ -186,9 +186,9 @@
       "exercises": [
         { "exercise": "bulgarian-split-squat", "sets": 4, "reps": 10, "per": "leg" },
         { "exercise": "barbell-romanian-deadlift", "sets": 4, "reps": 10 },
-        { "exercise": "machine-chest-press", "sets": 4, "reps": 10 },
-        { "exercise": "neutral-grip-lat-pulldown", "sets": 4, "reps": 10 },
-        { "exercise": "rear-delt-fly-machine", "sets": 3, "reps": { "min": 15, "max": 20 } },
+        { "exercise": "standing-cable-press", "sets": 4, "reps": 10 },
+        { "exercise": "half-kneeling-cable-row", "sets": 4, "reps": 10, "per": "arm" },
+        { "exercise": "cable-external-rotation", "sets": 3, "reps": 15, "per": "arm" },
         { "exercise": "cable-chop", "sets": 4, "reps": 10, "per": "side" }
       ]
     },
@@ -196,11 +196,11 @@
       "id": "week-5-upper-1",
       "name": "Week 5 · Upper 1",
       "exercises": [
-        { "exercise": "flat-dumbbell-press", "sets": 4, "reps": 10 },
-        { "exercise": "machine-seated-row", "sets": 4, "reps": 10 },
+        { "exercise": "flat-barbell-bench-press", "sets": 4, "reps": 10 },
+        { "exercise": "neutral-grip-lat-pulldown", "sets": 4, "reps": 10 },
         { "exercise": "seated-back-extension-machine", "sets": 4, "reps": 10 },
         { "exercise": "dumbbell-kickback", "sets": 4, "reps": 10 },
-        { "exercise": "rear-delt-fly-machine", "sets": 3, "reps": { "min": 15, "max": 20 } },
+        { "exercise": "dumbbell-shrug", "sets": 4, "reps": 10 },
         { "exercise": "pallof-press", "sets": 4, "reps": 10, "per": "side" }
       ]
     },
@@ -220,11 +220,11 @@
       "id": "week-5-upper-2",
       "name": "Week 5 · Upper 2",
       "exercises": [
-        { "exercise": "standing-cable-press", "sets": 4, "reps": 10 },
-        { "exercise": "neutral-grip-lat-pulldown", "sets": 4, "reps": 10 },
+        { "exercise": "machine-chest-press", "sets": 4, "reps": 10 },
+        { "exercise": "chest-down-dumbbell-row", "sets": 4, "reps": 10 },
         { "exercise": "half-kneeling-cable-row", "sets": 4, "reps": 10, "per": "arm" },
         { "exercise": "cable-pushdown", "sets": 4, "reps": 10 },
-        { "exercise": "cable-external-rotation", "sets": 3, "reps": 15, "per": "arm" },
+        { "exercise": "rear-delt-fly-machine", "sets": 3, "reps": { "min": 15, "max": 20 } },
         { "exercise": "abdominal-crunch-machine", "sets": 4, "reps": 10 }
       ]
     },
@@ -235,8 +235,8 @@
         { "exercise": "single-leg-press", "sets": 4, "reps": 10, "per": "leg" },
         { "exercise": "prone-leg-curl", "sets": 4, "reps": 10 },
         { "exercise": "hip-thrust", "sets": 4, "reps": 10 },
-        { "exercise": "standing-cable-press", "sets": 4, "reps": 10 },
-        { "exercise": "neutral-grip-lat-pulldown", "sets": 4, "reps": 10 },
+        { "exercise": "machine-chest-press", "sets": 4, "reps": 10 },
+        { "exercise": "chest-down-dumbbell-row", "sets": 4, "reps": 10 },
         { "exercise": "abdominal-crunch-machine", "sets": 4, "reps": 10 }
       ]
     },
@@ -244,11 +244,11 @@
       "id": "week-6-upper-1",
       "name": "Week 6 · Upper 1",
       "exercises": [
-        { "exercise": "plate-loaded-incline-chest-press", "sets": 4, "reps": 10 },
-        { "exercise": "diverging-seated-row", "sets": 4, "reps": 10 },
+        { "exercise": "incline-barbell-bench-press", "sets": 4, "reps": 10 },
         { "exercise": "machine-seated-row", "sets": 4, "reps": 10 },
+        { "exercise": "seated-back-extension-machine", "sets": 4, "reps": 10 },
         { "exercise": "machine-triceps-extension", "sets": 4, "reps": 10 },
-        { "exercise": "dumbbell-shrug", "sets": 4, "reps": 10 },
+        { "exercise": "rear-delt-fly-machine", "sets": 3, "reps": { "min": 15, "max": 20 } },
         { "exercise": "dumbbell-side-bend", "sets": 4, "reps": 10, "per": "side" }
       ]
     },
@@ -268,11 +268,11 @@
       "id": "week-6-upper-2",
       "name": "Week 6 · Upper 2",
       "exercises": [
-        { "exercise": "decline-barbell-bench-press", "sets": 4, "reps": 10 },
+        { "exercise": "plate-loaded-incline-chest-press", "sets": 4, "reps": 10 },
         { "exercise": "neutral-grip-lat-pulldown", "sets": 4, "reps": 10 },
-        { "exercise": "seated-back-extension-machine", "sets": 4, "reps": 10 },
+        { "exercise": "half-kneeling-cable-row", "sets": 4, "reps": 10, "per": "arm" },
         { "exercise": "dumbbell-kickback", "sets": 4, "reps": 10 },
-        { "exercise": "machine-shoulder-press", "sets": 4, "reps": 10 },
+        { "exercise": "cable-external-rotation", "sets": 3, "reps": 15, "per": "arm" },
         { "exercise": "ab-roller", "sets": 4, "reps": 10 }
       ]
     },
@@ -282,9 +282,9 @@
       "exercises": [
         { "exercise": "leg-press", "sets": 4, "reps": 10 },
         { "exercise": "hip-abduction-machine", "sets": 4, "reps": 10 },
-        { "exercise": "flat-barbell-bench-press", "sets": 4, "reps": 10 },
-        { "exercise": "seated-back-extension-machine", "sets": 4, "reps": 10 },
-        { "exercise": "rear-delt-fly-machine", "sets": 3, "reps": { "min": 15, "max": 20 } },
+        { "exercise": "plate-loaded-incline-chest-press", "sets": 4, "reps": 10 },
+        { "exercise": "half-kneeling-cable-row", "sets": 4, "reps": 10, "per": "arm" },
+        { "exercise": "seated-row-scapular-retraction", "sets": 3, "reps": { "min": 12, "max": 15 } },
         { "exercise": "ab-roller", "sets": 4, "reps": 10 }
       ]
     },
@@ -292,11 +292,11 @@
       "id": "week-7-upper-1",
       "name": "Week 7 · Upper 1",
       "exercises": [
-        { "exercise": "incline-barbell-bench-press", "sets": 4, "reps": 10 },
+        { "exercise": "flat-dumbbell-press", "sets": 4, "reps": 10 },
         { "exercise": "chest-down-dumbbell-row", "sets": 4, "reps": 10 },
-        { "exercise": "half-kneeling-cable-row", "sets": 4, "reps": 10, "per": "arm" },
+        { "exercise": "machine-seated-row", "sets": 4, "reps": 10 },
         { "exercise": "cable-pushdown", "sets": 4, "reps": 10 },
-        { "exercise": "rear-delt-fly-machine", "sets": 3, "reps": { "min": 15, "max": 20 } },
+        { "exercise": "dumbbell-shrug", "sets": 4, "reps": 10 },
         { "exercise": "knee-raise", "sets": 4, "reps": 10 }
       ]
     },
@@ -316,8 +316,8 @@
       "id": "week-7-upper-2",
       "name": "Week 7 · Upper 2",
       "exercises": [
-        { "exercise": "flat-barbell-bench-press", "sets": 4, "reps": 10 },
-        { "exercise": "diverging-seated-row", "sets": 4, "reps": 10 },
+        { "exercise": "decline-barbell-bench-press", "sets": 4, "reps": 10 },
+        { "exercise": "neutral-grip-lat-pulldown", "sets": 4, "reps": 10 },
         { "exercise": "seated-back-extension-machine", "sets": 4, "reps": 10 },
         { "exercise": "machine-triceps-extension", "sets": 4, "reps": 10 },
         { "exercise": "rear-delt-fly-machine", "sets": 3, "reps": { "min": 15, "max": 20 } },
@@ -331,9 +331,9 @@
         { "exercise": "bulgarian-split-squat", "sets": 4, "reps": 10, "per": "leg" },
         { "exercise": "leg-press-calf-raise", "sets": 4, "reps": 10 },
         { "exercise": "hip-adduction-machine", "sets": 4, "reps": 10 },
-        { "exercise": "flat-barbell-bench-press", "sets": 4, "reps": 10 },
-        { "exercise": "diverging-seated-row", "sets": 4, "reps": 10 },
-        { "exercise": "side-bend-45-bench", "sets": 4, "reps": 10, "per": "side" }
+        { "exercise": "decline-barbell-bench-press", "sets": 4, "reps": 10 },
+        { "exercise": "seated-back-extension-machine", "sets": 4, "reps": 10 },
+        { "exercise": "dumbbell-side-bend", "sets": 4, "reps": 10, "per": "side" }
       ]
     },
     {
@@ -341,8 +341,8 @@
       "name": "Week 8 · Upper 1",
       "exercises": [
         { "exercise": "flat-dumbbell-press", "sets": 4, "reps": 10 },
-        { "exercise": "neutral-grip-lat-pulldown", "sets": 4, "reps": 10 },
         { "exercise": "chest-down-dumbbell-row", "sets": 4, "reps": 10 },
+        { "exercise": "half-kneeling-cable-row", "sets": 4, "reps": 10, "per": "arm" },
         { "exercise": "dumbbell-kickback", "sets": 4, "reps": 10 },
         { "exercise": "cable-external-rotation", "sets": 3, "reps": 15, "per": "arm" },
         { "exercise": "ab-roller", "sets": 4, "reps": 10 }
@@ -364,12 +364,12 @@
       "id": "week-8-upper-2",
       "name": "Week 8 · Upper 2",
       "exercises": [
-        { "exercise": "machine-chest-press", "sets": 4, "reps": 10 },
+        { "exercise": "standing-cable-press", "sets": 4, "reps": 10 },
         { "exercise": "machine-seated-row", "sets": 4, "reps": 10 },
         { "exercise": "seated-back-extension-machine", "sets": 4, "reps": 10 },
         { "exercise": "cable-pushdown", "sets": 4, "reps": 10 },
-        { "exercise": "seated-row-scapular-retraction", "sets": 3, "reps": { "min": 12, "max": 15 } },
-        { "exercise": "side-bend-45-bench", "sets": 4, "reps": 10, "per": "side" }
+        { "exercise": "dumbbell-shrug", "sets": 4, "reps": 10 },
+        { "exercise": "dumbbell-side-bend", "sets": 4, "reps": 10, "per": "side" }
       ]
     },
     {
@@ -378,9 +378,9 @@
       "exercises": [
         { "exercise": "step-up", "sets": 4, "reps": 10, "per": "leg" },
         { "exercise": "seated-leg-curl", "sets": 4, "reps": 10 },
-        { "exercise": "plate-loaded-incline-chest-press", "sets": 4, "reps": 10 },
+        { "exercise": "machine-chest-press", "sets": 4, "reps": 10 },
         { "exercise": "machine-seated-row", "sets": 4, "reps": 10 },
-        { "exercise": "seated-row-scapular-retraction", "sets": 3, "reps": { "min": 12, "max": 15 } },
+        { "exercise": "rear-delt-fly-machine", "sets": 3, "reps": { "min": 15, "max": 20 } },
         { "exercise": "dumbbell-side-bend", "sets": 4, "reps": 10, "per": "side" }
       ]
     },
@@ -388,11 +388,11 @@
       "id": "week-9-upper-1",
       "name": "Week 9 · Upper 1",
       "exercises": [
-        { "exercise": "incline-barbell-bench-press", "sets": 4, "reps": 10 },
+        { "exercise": "flat-barbell-bench-press", "sets": 4, "reps": 10 },
         { "exercise": "neutral-grip-lat-pulldown", "sets": 4, "reps": 10 },
-        { "exercise": "half-kneeling-cable-row", "sets": 4, "reps": 10, "per": "arm" },
+        { "exercise": "chest-down-dumbbell-row", "sets": 4, "reps": 10 },
         { "exercise": "machine-triceps-extension", "sets": 4, "reps": 10 },
-        { "exercise": "machine-shoulder-press", "sets": 4, "reps": 10 },
+        { "exercise": "rear-delt-fly-machine", "sets": 3, "reps": { "min": 15, "max": 20 } },
         { "exercise": "pallof-press", "sets": 4, "reps": 10, "per": "side" }
       ]
     },
@@ -412,11 +412,11 @@
       "id": "week-9-upper-2",
       "name": "Week 9 · Upper 2",
       "exercises": [
-        { "exercise": "standing-cable-press", "sets": 4, "reps": 10 },
-        { "exercise": "diverging-seated-row", "sets": 4, "reps": 10 },
-        { "exercise": "chest-down-dumbbell-row", "sets": 4, "reps": 10 },
+        { "exercise": "machine-chest-press", "sets": 4, "reps": 10 },
+        { "exercise": "half-kneeling-cable-row", "sets": 4, "reps": 10, "per": "arm" },
+        { "exercise": "machine-seated-row", "sets": 4, "reps": 10 },
         { "exercise": "dumbbell-kickback", "sets": 4, "reps": 10 },
-        { "exercise": "rear-delt-fly-machine", "sets": 3, "reps": { "min": 15, "max": 20 } },
+        { "exercise": "machine-shoulder-press", "sets": 4, "reps": 10 },
         { "exercise": "knee-raise", "sets": 4, "reps": 10 }
       ]
     },
@@ -427,8 +427,8 @@
         { "exercise": "seated-leg-curl", "sets": 4, "reps": 10 },
         { "exercise": "leg-press-calf-raise", "sets": 4, "reps": 10 },
         { "exercise": "hip-adduction-machine", "sets": 4, "reps": 10 },
-        { "exercise": "standing-cable-press", "sets": 4, "reps": 10 },
-        { "exercise": "chest-down-dumbbell-row", "sets": 4, "reps": 10 },
+        { "exercise": "plate-loaded-incline-chest-press", "sets": 4, "reps": 10 },
+        { "exercise": "half-kneeling-cable-row", "sets": 4, "reps": 10, "per": "arm" },
         { "exercise": "pallof-press", "sets": 4, "reps": 10, "per": "side" }
       ]
     },
@@ -436,11 +436,11 @@
       "id": "week-10-upper-1",
       "name": "Week 10 · Upper 1",
       "exercises": [
-        { "exercise": "flat-barbell-bench-press", "sets": 4, "reps": 10 },
+        { "exercise": "incline-barbell-bench-press", "sets": 4, "reps": 10 },
         { "exercise": "neutral-grip-lat-pulldown", "sets": 4, "reps": 10 },
         { "exercise": "seated-back-extension-machine", "sets": 4, "reps": 10 },
         { "exercise": "cable-pushdown", "sets": 4, "reps": 10 },
-        { "exercise": "cable-external-rotation", "sets": 3, "reps": 15, "per": "arm" },
+        { "exercise": "rear-delt-fly-machine", "sets": 3, "reps": { "min": 15, "max": 20 } },
         { "exercise": "cable-chop", "sets": 4, "reps": 10, "per": "side" }
       ]
     },
@@ -461,10 +461,10 @@
       "name": "Week 10 · Upper 2",
       "exercises": [
         { "exercise": "decline-barbell-bench-press", "sets": 4, "reps": 10 },
-        { "exercise": "machine-seated-row", "sets": 4, "reps": 10 },
+        { "exercise": "chest-down-dumbbell-row", "sets": 4, "reps": 10 },
         { "exercise": "half-kneeling-cable-row", "sets": 4, "reps": 10, "per": "arm" },
         { "exercise": "machine-triceps-extension", "sets": 4, "reps": 10 },
-        { "exercise": "seated-row-scapular-retraction", "sets": 3, "reps": { "min": 12, "max": 15 } },
+        { "exercise": "cable-external-rotation", "sets": 3, "reps": 15, "per": "arm" },
         { "exercise": "dumbbell-side-bend", "sets": 4, "reps": 10, "per": "side" }
       ]
     },
@@ -474,8 +474,8 @@
       "exercises": [
         { "exercise": "back-squat", "sets": 4, "reps": 10 },
         { "exercise": "hip-thrust", "sets": 4, "reps": 10 },
-        { "exercise": "decline-barbell-bench-press", "sets": 4, "reps": 10 },
-        { "exercise": "half-kneeling-cable-row", "sets": 4, "reps": 10, "per": "arm" },
+        { "exercise": "flat-barbell-bench-press", "sets": 4, "reps": 10 },
+        { "exercise": "chest-down-dumbbell-row", "sets": 4, "reps": 10 },
         { "exercise": "cable-external-rotation", "sets": 3, "reps": 15, "per": "arm" },
         { "exercise": "abdominal-crunch-machine", "sets": 4, "reps": 10 }
       ]
@@ -485,10 +485,10 @@
       "name": "Week 11 · Upper 1",
       "exercises": [
         { "exercise": "plate-loaded-incline-chest-press", "sets": 4, "reps": 10 },
-        { "exercise": "diverging-seated-row", "sets": 4, "reps": 10 },
+        { "exercise": "machine-seated-row", "sets": 4, "reps": 10 },
         { "exercise": "seated-back-extension-machine", "sets": 4, "reps": 10 },
         { "exercise": "dumbbell-kickback", "sets": 4, "reps": 10 },
-        { "exercise": "machine-shoulder-press", "sets": 4, "reps": 10 },
+        { "exercise": "dumbbell-shrug", "sets": 4, "reps": 10 },
         { "exercise": "pallof-press", "sets": 4, "reps": 10, "per": "side" }
       ]
     },
@@ -508,9 +508,9 @@
       "id": "week-11-upper-2",
       "name": "Week 11 · Upper 2",
       "exercises": [
-        { "exercise": "decline-barbell-bench-press", "sets": 4, "reps": 10 },
+        { "exercise": "standing-cable-press", "sets": 4, "reps": 10 },
         { "exercise": "neutral-grip-lat-pulldown", "sets": 4, "reps": 10 },
-        { "exercise": "machine-seated-row", "sets": 4, "reps": 10 },
+        { "exercise": "half-kneeling-cable-row", "sets": 4, "reps": 10, "per": "arm" },
         { "exercise": "cable-pushdown", "sets": 4, "reps": 10 },
         { "exercise": "rear-delt-fly-machine", "sets": 3, "reps": { "min": 15, "max": 20 } },
         { "exercise": "cable-chop", "sets": 4, "reps": 10, "per": "side" }
@@ -523,7 +523,7 @@
         { "exercise": "leg-press", "sets": 4, "reps": 10 },
         { "exercise": "barbell-romanian-deadlift", "sets": 4, "reps": 10 },
         { "exercise": "hip-thrust", "sets": 4, "reps": 10 },
-        { "exercise": "machine-chest-press", "sets": 4, "reps": 10 },
+        { "exercise": "flat-dumbbell-press", "sets": 4, "reps": 10 },
         { "exercise": "neutral-grip-lat-pulldown", "sets": 4, "reps": 10 },
         { "exercise": "cable-chop", "sets": 4, "reps": 10, "per": "side" }
       ]
@@ -533,10 +533,10 @@
       "name": "Week 12 · Upper 1",
       "exercises": [
         { "exercise": "incline-barbell-bench-press", "sets": 4, "reps": 10 },
-        { "exercise": "neutral-grip-lat-pulldown", "sets": 4, "reps": 10 },
         { "exercise": "chest-down-dumbbell-row", "sets": 4, "reps": 10 },
+        { "exercise": "machine-seated-row", "sets": 4, "reps": 10 },
         { "exercise": "machine-triceps-extension", "sets": 4, "reps": 10 },
-        { "exercise": "rear-delt-fly-machine", "sets": 3, "reps": { "min": 15, "max": 20 } },
+        { "exercise": "cable-external-rotation", "sets": 3, "reps": 15, "per": "arm" },
         { "exercise": "ab-roller", "sets": 4, "reps": 10 }
       ]
     },
@@ -557,11 +557,11 @@
       "name": "Week 12 · Upper 2",
       "exercises": [
         { "exercise": "machine-chest-press", "sets": 4, "reps": 10 },
-        { "exercise": "half-kneeling-cable-row", "sets": 4, "reps": 10, "per": "arm" },
+        { "exercise": "neutral-grip-lat-pulldown", "sets": 4, "reps": 10 },
         { "exercise": "seated-back-extension-machine", "sets": 4, "reps": 10 },
         { "exercise": "dumbbell-kickback", "sets": 4, "reps": 10 },
-        { "exercise": "cable-external-rotation", "sets": 3, "reps": 15, "per": "arm" },
-        { "exercise": "cable-chop", "sets": 4, "reps": 10, "per": "side" }
+        { "exercise": "dumbbell-shrug", "sets": 4, "reps": 10 },
+        { "exercise": "pallof-press", "sets": 4, "reps": 10, "per": "side" }
       ]
     },
     {
@@ -570,9 +570,9 @@
       "exercises": [
         { "exercise": "hip-abduction-machine", "sets": 4, "reps": 10 },
         { "exercise": "hip-adduction-machine", "sets": 4, "reps": 10 },
-        { "exercise": "flat-dumbbell-press", "sets": 4, "reps": 10 },
+        { "exercise": "flat-barbell-bench-press", "sets": 4, "reps": 10 },
         { "exercise": "seated-back-extension-machine", "sets": 4, "reps": 10 },
-        { "exercise": "cable-external-rotation", "sets": 3, "reps": 15, "per": "arm" },
+        { "exercise": "dumbbell-shrug", "sets": 4, "reps": 10 },
         { "exercise": "ab-roller", "sets": 4, "reps": 10 }
       ]
     }

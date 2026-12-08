@@ -97,9 +97,9 @@
       } },
       "upper-back": { "priority": 100, "exercises": {
           "chest-down-dumbbell-row": {"priority": 100, "trains": {"upper-back": 60, "lats": 40}},
-          "machine-seated-row": {"priority": 100, "trains": {"upper-back": 60, "lats": 40}},
+          "machine-seated-row": {"priority": 1, "trains": {"upper-back": 60, "lats": 40}},
           "half-kneeling-cable-row": {"priority": 100, "trains": {"upper-back": 50, "lats": 50}, "per": "arm"},
-          "diverging-seated-row": {"priority": 100, "trains": {"upper-back": 60, "lats": 40}}
+          "diverging-seated-row": {"priority": 0, "trains": {"upper-back": 60, "lats": 40}}
       } },
       "lower-back": { "priority": 50, "exercises": {
           "seated-back-extension-machine": {"priority": 100}
@@ -139,9 +139,9 @@
       } },
       "traps": { "priority": 100, "exercises": {
           "dumbbell-shrug": {"priority": 100},
-          "seated-row-scapular-retraction": {"priority": 100, "sets": 3, "reps": {"min": 12, "max": 15}}
+          "seated-row-scapular-retraction": {"priority": 1, "sets": 3, "reps": {"min": 12, "max": 15}}
       } },
-      "delts": { "priority": 100, "exercises": {
+      "delts": { "priority": 6, "exercises": {
           "machine-shoulder-press": {"priority": 100}
       } }
     } },
@@ -153,7 +153,7 @@
       } },
       "side": { "priority": 100, "exercises": {
           "dumbbell-side-bend": {"priority": 100, "per": "side"},
-          "side-bend-45-bench": {"priority": 100, "per": "side"},
+          "side-bend-45-bench": {"priority": 1, "per": "side"},
           "side-plank": {"priority": 0, "reps": 20, "per": "side"},
           "suitcase-carry": {"priority": 0, "reps": 30, "per": "side"}
       } },
