@@ -1,5 +1,7 @@
 # Backend Reference (vendored)
 
+> **Historical since 2026-12-09.** Liftrack no longer consumes Crystord Engine ([ADR-260009](../governance/project/evolution/adr/ADR-260009.md)). These files are kept as evidence for the withdrawn `crystord-graphql-contract`; nothing in Liftrack depends on them.
+
 Liftrack consumes the **Crystord Engine** GraphQL API. This folder is a *vendored copy* of the
 backend's own published contract material, taken so that Liftrack stays self-contained: the
 `crystord_engine/` symlink at the repository root is temporary and must not be a build- or

@@ -1,11 +1,13 @@
 # Contract: `crystord-graphql-contract` — Crystord GraphQL boundary
 
+> **Withdrawn 2026-12-09** by the owner's decision recorded in [ADR-260009](../adr/ADR-260009.md): Liftrack no longer consumes Crystord Engine. Its successor is the engine's own GraphQL contract, recorded in `liftrack_engine`'s governance ([EPIC-260010](../epics/EPIC-260010.md)). Kept for audit; the file moves to `superseded/` once no active record references it ([EPIC-260011](../epics/EPIC-260011.md)).
+
 A boundary contract — the standing agreement at the interface between the Liftrack web client and
 the Crystord Engine GraphQL API. Changes to it require an ICR (`framework.md` §3). Status values:
 see `docs/governance/generic/process/artifact-model.md`.
 
 - Contract file: `crystord-graphql-contract.md`
-- Status: `Proposed`
+- Status: `Withdrawn`
 - Type: API
 - Owner: Crystord Engine (`crystord_server`) — a separate project. Liftrack does not own this
   boundary and cannot change it; see §6.

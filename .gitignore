@@ -25,3 +25,6 @@ __pycache__/
 
 # The owner's private programme notes — never committed (the repository is public)
 program-context.md
+
+# The engine's own repository, symlinked here while EPIC-260010 builds it — never committed
+/liftrack_engine

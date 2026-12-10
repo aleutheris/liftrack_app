@@ -12,27 +12,40 @@ Each Priority cell carries the score followed by the four inputs it was computed
 (UV = user value, Urg = urgency, Risk = risk reduction / learning value, Effort) so the ordering
 can be audited and re-argued without opening a record.
 
-Each epic's status is in its row. `EPIC-260007` passed the plan-review gate on 2026-09-21 and is
-`Ready`; every other epic is `Ideation`.
+Each epic's status is in its row. `EPIC-260007` passed the plan-review gate on 2026-09-21 and was closed as `Done` on 2026-12-10 (its row is under **Done** below);
+EPIC-260009 to EPIC-260011 passed it on 2026-12-09 (EPIC-260009 closed as `Done` on 2026-12-10), when the owner approved their task lists in session; every other epic is
+`Ideation`.
 
-**The original six epics are parked (2026-09-21).** The owner chose to start with a static page
-that shows the planned workout days from files in the repository (`EPIC-260007`), with sign-in and the
-backend to follow. A parked epic keeps its status and its score; its row moves to **Parked** below,
-its record carries a dated note saying why and what resumes it, and it returns to the live list,
-rescored, when the owner resumes it. Parking is a project convention within the generic status
-model, not a status of its own.
+**The original six epics are retired (2026-12-09).** They were parked on 2026-09-21, when the owner chose to start with a static
+page fed from files (`EPIC-260007`), and they were planned around Crystord Engine, which [ADR-260009](adr/ADR-260009.md) replaces
+with Liftrack's own engine. Their rows are under **Retired** below. Parking and retiring are project conventions within the generic
+status model, not statuses of their own: a parked epic may resume, a retired one never does.
 
 ## Index
 
 | Priority | ID | Title | Status | Record | Related | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
-| 6.00 — UV 4 · Urg 5 · Risk 3 · Effort 2 | `EPIC-260007` | Workout days page from content files | `Ready` | [`EPIC-260007.md`](epics/EPIC-260007.md) | ADR-260007, ADR-260008, ADR-260001; REQ-FR-260003, REQ-OR-260001, REQ-QR-260001, REQ-QR-260002 | The owner's chosen starting point: every planned day — each exercise with two pictures, a cue, sets and reps — paged on a phone, from files in the repository, before sign-in or the backend. Also the first scaffold, test suite and Pages deploy, which is where the risk score comes from. Its content mirrors ADR-260001, so the backend can replace the files without a redesign. Plan amended by the owner 2026-09-21 (paging replaces the weekday rule). |
-| 5.00 — UV 4 · Urg 4 · Risk 2 · Effort 2 | `EPIC-260008` | Free text in the workout prescription | `Ideation` | [`EPIC-260008.md`](epics/EPIC-260008.md) | ADR-260008, ADR-260001; `liftrack-atom-shape-contract.md`; REQ-FR-260003, REQ-FR-260002, REQ-QR-260001; EPIC-260007, EPIC-260004 | The owner's request of 2026-09-24: "The format is too strict with the sets and reps." Set ranges, timed holds, carries, one-side-only rows and per-set reps cannot be written today, so parts of the programme stay off the page or read as plain reps — high user value, and urgent because the owner edits the files now. Low effort: a content-format and card change behind the existing checks. Risk is modest: the format change is small and reversible, and the backend question it feeds (`planday/v2`) is decided by EPIC-260001, not here. Below EPIC-260007, whose page it changes. |
+| 3.75 — UV 5 · Urg 5 · Risk 5 · Effort 4 | `EPIC-260010` | The engine — workouts generated from the saved history | `Ready` | [`EPIC-260010.md`](epics/EPIC-260010.md) | ADR-260009; EPIC-260009, EPIC-260011 | Built in `liftrack_engine`, tracked here so one index shows the whole split; its own ADR and contract live in the engine's governance. Generation from the saved history, storage, the API, sign-in and deployment. Highest risk reduction: it proves the whole design. |
+| 3.00 — UV 5 · Urg 4 · Risk 3 · Effort 4 | `EPIC-260011` | The thin app — generate, log and swap on the phone | `Ready` | [`EPIC-260011.md`](epics/EPIC-260011.md) | ADR-260009, ADR-260007; every `Proposed` requirement (REQ-FR-260001 to REQ-FR-260005, REQ-QR-260001, REQ-QR-260002, REQ-OR-260001, REQ-OR-260002, REQ-CR-260002); EPIC-260007, EPIC-260010 | What the lifter touches. Below EPIC-260010 because it needs the engine's contract to start, which is a sequencing statement, not a value judgement. Also takes the 12-week plan and the owner's programme out of this public repository. |
+| 2.33 — UV 4 · Urg 1 · Risk 2 · Effort 3 | `EPIC-260008` | Free text in the workout prescription | `Ideation` | [`EPIC-260008.md`](epics/EPIC-260008.md) | ADR-260008, ADR-260001; `liftrack-atom-shape-contract.md`; REQ-FR-260003, REQ-FR-260002, REQ-QR-260001; EPIC-260007, EPIC-260004 | The owner's request of 2026-09-24: "The format is too strict with the sets and reps." Set ranges, timed holds, carries, one-side-only rows and per-set reps cannot be written today, so parts of the programme stay off the page or read as plain reps — high user value, and urgent because the owner edits the files now. Low effort: a content-format and card change behind the existing checks. Risk is modest: the format change is small and reversible, and the backend question it feeds (`planday/v2`) is decided by EPIC-260001, not here. Below EPIC-260007, whose page it changes. **Rescored 2026-12-09:** ADR-260009 moves the prescription into the engine's settings file, so the owner no longer edits the content files (urgency 4 → 1) and the change spans the engine and the app (effort 2 → 3). Re-scope against the settings file before resuming. |
+
+## Done
+
+Closed epics, newest first. Each keeps the score it had when it closed; its brief is frozen.
+
+| Priority | ID | Title | Status | Record | Related | Notes |
+| --- | --- | --- | --- | --- | --- | --- |
+| 5.50 — UV 2 · Urg 5 · Risk 4 · Effort 2 | `EPIC-260009` | Record the split into a thin app and Liftrack's own engine | `Done` | [`EPIC-260009.md`](epics/EPIC-260009.md) | ADR-260009; ADR-260001 to ADR-260008; every requirement and every ICR; both contracts; EPIC-260001 to EPIC-260008; LRN-260001 | Governance only: records the owner's 2026-12-09 decisions and retires what they contradict. Urgent because it gates both build epics; little direct user value. **Done 2026-12-10:** the owner approved ADR-260009 and every task. |
+| 6.00 — UV 4 · Urg 5 · Risk 3 · Effort 2 | `EPIC-260007` | Workout days page from content files | `Done` | [`EPIC-260007.md`](epics/EPIC-260007.md) | ADR-260007, ADR-260008, ADR-260001; REQ-FR-260003, REQ-OR-260001, REQ-QR-260001, REQ-QR-260002; ICR-260005, ICR-260006; LRN-260002 | The owner's chosen starting point: every planned day — each exercise with two pictures, a cue, sets and reps — paged on a phone, from files in the repository, before sign-in or the backend. Also the first scaffold, test suite and Pages deploy, which is where the risk score comes from. Its content mirrors ADR-260001, so the backend can replace the files without a redesign. Plan amended by the owner 2026-09-21 (paging replaces the weekday rule). **2026-12-09:** its page is replaced by EPIC-260011 (ADR-260009). **Done 2026-12-10:** closed by the owner without a code review of each task; the checks on `main` pass (see the record's closing note). |
 
 ## Parked
 
-Parked by the owner on 2026-09-21, in their previous priority order. Each record's opening note says
-what EPIC-260007 absorbs from it, if anything, and what resumes it.
+None.
+
+## Retired
+
+Parked by the owner on 2026-09-21 and retired on 2026-12-09 by [ADR-260009](adr/ADR-260009.md), in their previous priority order.
+Each keeps its status and score; each record's opening note says what, if anything, continues it.
 
 | Priority | ID | Title | Status | Record | Related | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -55,3 +68,5 @@ what EPIC-260007 absorbs from it, if anything, and what resumes it.
 6. Rescore and reorder when the inputs change, and record why in the epic's own record.
 7. Park an epic only on the owner's decision: keep its status and score, move its row to
    **Parked**, and add a dated note to its record. Resuming moves the row back, rescored.
+8. Retire an epic only on the owner's decision: keep its status and score, move its row to **Retired**, and add a dated note
+   to its record naming what, if anything, continues it. A retired epic never resumes.

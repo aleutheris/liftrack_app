@@ -8,15 +8,14 @@ source of truth for each learning's status**; do not restate it in overview docu
 This index sits beside [`learnings/`](learnings/), which is durable knowledge and deliberately
 kept outside `evolution/`.
 
-**No learnings are recorded yet.** Liftrack has made no live call to the Crystord Engine, and its
-first slice (EPIC-260007) captures what it learned at its implementation review, which is still
-open. The table stays empty until then.
+Two learnings are recorded, both from independent reviews on 2026-12-10.
 
 ## Index
 
 | ID | Title | Category | Status | Record | Related | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
-| _(no rows)_ | | | | | | |
+| `LRN-260001` | Sweep every active record when a direction is retired | governance records | `Active` | [`LRN-260001-sweep-active-records-when-a-direction-is-retired.md`](learnings/LRN-260001-sweep-active-records-when-a-direction-is-retired.md) | EPIC-260009, EPIC-260011; ADR-260009 | Found by an independent review on 2026-12-10: five requirements, four other records and the root README still described Crystord with no note. Search every active record, and give each success metric a task that checks it. |
+| `LRN-260002` | Hold the implementation review when the work ships | epic lifecycle, delivery | `Active` | [`LRN-260002-hold-the-implementation-review-when-the-work-ships.md`](learnings/LRN-260002-hold-the-implementation-review-when-the-work-ships.md) | EPIC-260007, EPIC-260011; ADR-260008; ICR-260005, ICR-260006 | EPIC-260007 shipped in September 2026 but stayed `Ready` for 11 weeks with every task `In Review`, and its record went stale. Update commit references as they land, and ask for the closing decision when the last task does. |
 
 ## Tracking Rules
 

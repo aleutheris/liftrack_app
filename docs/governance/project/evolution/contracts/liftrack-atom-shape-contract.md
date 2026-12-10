@@ -1,11 +1,13 @@
 # Contract: `liftrack-atom-shape-contract` — Liftrack atom shape
 
+> **Withdrawn 2026-12-09** by the owner's decision recorded in [ADR-260009](../adr/ADR-260009.md): Liftrack writes no atoms; its data lives in its own engine. Kept for audit; the file moves to `superseded/` once no active record references it ([EPIC-260011](../epics/EPIC-260011.md)).
+
 A boundary contract — the standing agreement on the exact shape of the atoms Liftrack writes into
 Crystord Engine and reads back. Changes to it require an ICR (`framework.md` §3). Status values:
 see `docs/governance/generic/process/artifact-model.md`.
 
 - Contract file: `liftrack-atom-shape-contract.md`
-- Status: `Proposed`
+- Status: `Withdrawn`
 - Type: database schema
 - Owner: the Liftrack web client — it is the only writer and the only reader of this shape.
 

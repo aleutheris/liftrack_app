@@ -1,5 +1,7 @@
 # Liftrack
 
+> **Direction changed on 2026-12-09.** Liftrack is being split into a thin app and its own backend, `liftrack_engine` ([ADR-260009](docs/governance/project/evolution/adr/ADR-260009.md)); it no longer targets the Crystord Engine. "Current state" below still describes the live page. Everything this file says about Crystord is out of date until [EPIC-260011](docs/governance/project/evolution/epics/EPIC-260011.md) rewrites it.
+
 A web app for tracking weight-lifting workouts at the gym.
 
 The problem, in the owner's terms: **when you go to the gym you want to know which exercises to
