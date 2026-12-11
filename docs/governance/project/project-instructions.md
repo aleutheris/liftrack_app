@@ -122,7 +122,7 @@ All contract changes must use `docs/governance/generic/templates/interface-chang
   - the engine's GraphQL contract, by running the app's end-to-end tests against a local engine;
   - the build-time configuration: a build fails without an `https://` engine endpoint.
 - **Integration points with highest failure risk:**
-  1. The first deploy: DNS for `engine.liftrack.com`, TLS, and CORS for the Pages origin.
+  1. The first deploy: DNS for `engine.liftrack.eu`, TLS, and CORS for the Pages origin.
   2. A lost or expired token mid-workout must not destroy typed values.
   3. The engine's file writes: a crash must not corrupt a training day.
   4. Today's workout must stay stable across a reload.
@@ -147,7 +147,7 @@ jobs. Each runs only if the one before passed, so a failure before `deploy` publ
 - **The app pipeline** gains the engine endpoint (build-time, `https://` only) and runs the
   end-to-end tests against a local engine (EPIC-260011).
 - **The engine deploys on its own,** like crystord_engine: a Docker image loaded on the owner's
-  server, behind Traefik with a Let's Encrypt certificate, at `https://engine.liftrack.com/api`. The
+  server, behind Traefik with a Let's Encrypt certificate, at `https://engine.liftrack.eu/api`. The
   user data lives in a volume that a deploy never touches; a deploy may only update the settings
   file.
 - **Branching constraints:** direct-to-main with small, reversible commits; `main` stays

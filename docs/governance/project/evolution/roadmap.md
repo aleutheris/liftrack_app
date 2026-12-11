@@ -16,7 +16,7 @@ link it. Kept short by design.
 
 **Decided on 2026-12-09** ([ADR-260009](adr/ADR-260009.md)):
 - Liftrack splits into this thin app and its own engine, `liftrack_engine`: Python with Ariadne
-  GraphQL, in Docker behind Traefik at `engine.liftrack.com/api`.
+  GraphQL, in Docker behind Traefik at `engine.liftrack.eu/api`.
 - The engine generates each workout from the saved history and the lifter's settings file. The app
   shows, logs and swaps.
 - The Crystord direction is retired (ADR-260001 to ADR-260006, with their contracts and requests).
