@@ -1,6 +1,6 @@
 import { describePrescription } from './describe-prescription'
 
-// Joined the way ExerciseCard lays the pieces out, so each case reads as the page shows it.
+// Joined the way SlotCard lays the pieces out, so each case reads as the page shows it.
 function shown(sets: number, min: number, max: number, per?: 'leg' | 'arm' | 'side') {
   const text = describePrescription({ sets, reps: { min, max }, per })
   return `${text.sets} ${text.setsUnit} × ${text.reps} ${text.repsUnit}`

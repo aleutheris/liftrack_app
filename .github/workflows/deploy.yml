@@ -24,8 +24,32 @@ jobs:
     # Pinned: ubuntu-latest moved to 26.04 in 2026-11, where Playwright 1.59.1 cannot install Chromium.
     # Move to the next LTS once Playwright supports it.
     runs-on: ubuntu-24.04
+    env:
+      # The engine the build is made for (REQ-CR-260002). The end-to-end check reads it too, and sends
+      # what the page asks of that address to a local engine instead (e2e/fixtures.ts).
+      LIFTRACK_ENGINE_URL: https://engine.liftrack.eu/api
     steps:
       - uses: actions/checkout@v6
+
+      # The engine is a private repository; a read-only deploy key, stored as this repository's secret
+      # LIFTRACK_ENGINE_DEPLOY_KEY, lets this job check it out, and nothing else. The end-to-end check
+      # runs the page against it, on a fresh data folder (EPIC-260011).
+      - name: Check out the engine
+        uses: actions/checkout@v6
+        with:
+          repository: aleutheris/liftrack_engine
+          path: liftrack_engine
+          ssh-key: ${{ secrets.LIFTRACK_ENGINE_DEPLOY_KEY }}
+          persist-credentials: false
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Install the engine
+        run: |
+          python -m venv liftrack_engine/.venv
+          liftrack_engine/.venv/bin/pip install -r liftrack_engine/requirements.txt
 
       - uses: actions/setup-node@v6
         with:
@@ -40,19 +64,20 @@ jobs:
       - name: Type check
         run: npm run typecheck
 
-      # Unit and component tests, including the content check over content/.
+      # Unit and component tests, including the check over content/pictures/ and its credits.
       - name: Tests with coverage
         run: npm run test:coverage
 
-      # GITHUB_SHA is set here, so the footer's build id names this commit.
+      # GITHUB_SHA is set here, so the footer's build id names this commit. The build refuses an engine
+      # address that is missing or not https:// (REQ-CR-260002).
       - name: Build
         run: npm run build
 
       - name: Install Playwright's Chromium
         run: npx playwright install --with-deps chromium
 
-      # Runs against the dist/ built above (served under a sub-path); it does not rebuild. With
-      # GITHUB_SHA set here too, it fails a build whose footer does not name this commit.
+      # Runs against the dist/ built above (served under a sub-path); it does not rebuild. It starts the
+      # engine checked out above, and fails a build whose footer does not name this commit.
       - name: End-to-end check
         id: e2e
         run: npm run test:e2e

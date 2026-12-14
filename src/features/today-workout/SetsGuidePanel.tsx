@@ -1,7 +1,7 @@
-import type { SetsGuide } from '../../workout/types'
+import type { Guide } from '../../engine-client'
 
-/** The sets guide, closed until tapped so the exercises stay first (ICR-260005). */
-export function SetsGuidePanel({ guide }: { readonly guide: SetsGuide }) {
+/** The sets guide from the engine's settings, closed until tapped so the exercises stay first (ICR-260005). */
+export function SetsGuidePanel({ guide }: { readonly guide: Guide }) {
   return (
     <details className="guide">
       <summary className="guide__title">{guide.title}</summary>

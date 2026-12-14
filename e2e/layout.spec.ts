@@ -1,22 +1,19 @@
-import type { Locator, Page } from '@playwright/test'
-import { readExpectedWorkouts } from './content'
-import { workoutPage, scrollToPageEnd, type WorkoutPage } from './workout-page'
+import type { APIRequestContext, Locator, Page } from '@playwright/test'
 import { expect, test } from './fixtures'
 import { sampleVisibleText, type TextSample } from './text-audit'
+import { card, placeInTree, signInAndGenerate, swapTree, todayPage, type TodayPage } from './today-page'
 
-// REQ-QR-260001 measured on the built page at 360 × 640 (the project's viewport), at the default
-// text size and with the browser's text size raised.
+// REQ-QR-260001 measured on the built page at 360 × 640 (the project's viewport): the sign-in form
+// and a generated workout with a Swap panel and the sets guide open, at the default text size and with
+// the browser's text size raised.
 
-const workouts = readExpectedWorkouts()
 // CI builds and tests with GITHUB_SHA set, so there the footer must name the commit being deployed.
 const buildCommit = process.env.GITHUB_SHA?.slice(0, 7) ?? 'local'
 const minimumTouchTarget = 48
-const minimumTouchGap = 8
+const minimumGap = 8
 const uprightPicture =
   'data:image/svg+xml,' +
   encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900"></svg>')
-
-type Box = { x: number; y: number; width: number; height: number }
 
 function tooSmall(samples: TextSample[]): string[] {
   return samples.filter((s) => s.fontSize < (s.isCount ? 24 : 16)).map((s) => `"${s.text}" at ${s.fontSize}px`)
@@ -28,138 +25,110 @@ function tooFaint(samples: TextSample[]): string[] {
     .map((s) => `"${s.text}" at ${s.contrast.toFixed(2)}:1`)
 }
 
-function gapBetween(a: Box, b: Box): number {
-  const horizontal = Math.max(b.x - (a.x + a.width), a.x - (b.x + b.width))
-  const vertical = Math.max(b.y - (a.y + a.height), a.y - (b.y + b.height))
-  return Math.max(horizontal, vertical)
-}
-
-/** How far `inner` reaches past the left or right edge of `outer`, in CSS px; 0 when it lies within. */
-function reachSideways(inner: Box, outer: Box): number {
-  return Math.max(0, outer.x - inner.x, inner.x + inner.width - (outer.x + outer.width))
-}
-
-/** How far `inner` reaches past any edge of `outer`, in CSS px; 0 when it lies within. */
-function reachOutside(inner: Box, outer: Box): number {
-  const bottom = inner.y + inner.height - (outer.y + outer.height)
-  return Math.max(reachSideways(inner, outer), outer.y - inner.y, bottom)
-}
-
-/** The fixed (or sticky) bar holding the paging buttons: the nav itself or its nearest such ancestor. */
-function pagingBar(pager: Locator): Promise<Box | null> {
-  return pager.evaluate((nav) => {
-    for (let e: Element | null = nav; e; e = e.parentElement) {
-      if (['fixed', 'sticky'].includes(getComputedStyle(e).position)) {
-        const { x, y, width, height } = e.getBoundingClientRect()
-        return { x, y, width, height }
-      }
-    }
-    return null
-  })
+/**
+ * Everything the lifter can see at once on a workout: the sets guide open, and a Swap panel open on
+ * the muscle holding the longest exercise name, whose select is the widest the page can show.
+ */
+async function openEverything(page: Page, request: APIRequestContext): Promise<TodayPage> {
+  const view = await signInAndGenerate(page)
+  const panel = card(view.exercises.nth(1))
+  await panel.swap.click()
+  const names = (await swapTree(page, request)).flatMap((g) => g.muscles.flatMap((m) => m.exercises.map((e) => e.name)))
+  const longest = names.reduce((a, b) => (b.length > a.length ? b : a))
+  const place = await placeInTree(page, request, (e) => e.name === longest)
+  await panel.group.selectOption(place.group)
+  await panel.muscle.selectOption(place.muscle)
+  await expect(panel.exercise.getByRole('option', { name: longest })).toBeAttached()
+  // Measured before any other tap: a page wider than the screen shifts what lies under the finger.
+  expect(await sidewaysOverflow(page), 'page wider than the screen with a Swap panel open, in px').toBeLessThanOrEqual(0)
+  await page.locator('details.guide > summary').click()
+  return view
 }
 
 /**
- * An element's box, and the box of its text as laid out. Text too wide for the element runs past its
- * sides; its height is no measure, as glyphs may rise above a tight line-height without being cut.
+ * How far the page reaches past the screen's right edge, in CSS px. Measured against the phone's
+ * width, not window.innerWidth: on a phone, content wider than the screen widens the layout viewport
+ * with it, and the page is zoomed out to fit.
  */
-function boxAndText(element: Locator): Promise<{ box: Box; text: Box }> {
-  return element.evaluate((e) => {
-    const text = document.createRange()
-    text.selectNodeContents(e)
-    const plain = ({ x, y, width, height }: DOMRect) => ({ x, y, width, height })
-    return { box: plain(e.getBoundingClientRect()), text: plain(text.getBoundingClientRect()) }
-  })
-}
-
-/** Scrolls to the end of the page and checks the last exercise ends above the paging bar. */
-async function expectLastExerciseClear(page: Page, view: WorkoutPage): Promise<Box> {
-  await scrollToPageEnd(page)
-  const [lastExercise, bar] = await Promise.all([view.exercises.last().boundingBox(), pagingBar(view.pager)])
-  if (!lastExercise || !bar) throw new Error('the last exercise or the paging bar is not rendered')
-  expect(lastExercise.y + lastExercise.height, 'last exercise bottom edge').toBeLessThanOrEqual(bar.y + 0.5)
-  return bar
-}
-
-test('every workout is legible at arm’s length and fits the screen width', async ({ page }) => {
-  const view = workoutPage(page)
+async function sidewaysOverflow(page: Page): Promise<number> {
   const { width } = page.viewportSize() ?? { width: 0 }
-  await page.goto('./')
-  for (const [index, workout] of workouts.entries()) {
-    if (index > 0) await view.next.tap()
-    await expect(view.heading).toHaveText(workout.name)
-    const samples = await page.evaluate(sampleVisibleText)
-    expect(samples.filter((s) => s.isCount), 'set and rep counts found').not.toHaveLength(0)
-    expect(tooSmall(samples), `text under its minimum size on "${workout.name}"`).toEqual([])
-    expect(tooFaint(samples), `text under its minimum contrast on "${workout.name}"`).toEqual([])
-    expect(await page.evaluate(() => document.documentElement.scrollWidth), 'page width').toBeLessThanOrEqual(width)
+  return (await page.evaluate(() => document.documentElement.scrollWidth)) - width
+}
+
+/** Buttons and fields whose text runs past their own box: a label or a value cut off. */
+async function clippedControls(controls: Locator): Promise<string[]> {
+  const clipped: string[] = []
+  for (const control of await controls.all()) {
+    const cut = await control.evaluate((e) => {
+      if (e.scrollWidth <= e.clientWidth + 1) return null
+      return e instanceof HTMLInputElement ? `field "${e.value}" ${e.clientWidth} px wide` : `"${e.textContent ?? ''}"`
+    })
+    if (cut) clipped.push(cut)
   }
+  return clipped
+}
+
+test('the sign-in form and a workout are legible at arm’s length and fit the screen width', async ({ page, request }) => {
+  const view = todayPage(page)
+  await page.goto('./')
+  await expect(view.signInForm).toBeVisible()
+  const signInSamples = await page.evaluate(sampleVisibleText)
+  expect(tooSmall(signInSamples), 'sign-in text under its minimum size').toEqual([])
+  expect(tooFaint(signInSamples), 'sign-in text under its minimum contrast').toEqual([])
+
+  await openEverything(page, request)
+  const samples = await page.evaluate(sampleVisibleText)
+  expect(samples.filter((s) => s.isCount), 'set and rep counts found').not.toHaveLength(0)
+  expect(tooSmall(samples), 'workout text under its minimum size').toEqual([])
+  expect(tooFaint(samples), 'workout text under its minimum contrast').toEqual([])
+  expect(await sidewaysOverflow(page), 'page wider than the screen, in px').toBeLessThanOrEqual(0)
 })
 
-test('the paging buttons are thumb-sized, apart, and in the lower half of the screen', async ({ page }) => {
-  const view = workoutPage(page)
-  const { height } = page.viewportSize() ?? { height: 0 }
-  await page.goto('./')
-  const [previous, next] = await Promise.all([view.previous.boundingBox(), view.next.boundingBox()])
-  if (!previous || !next) throw new Error('a paging button is not rendered')
-  for (const box of [previous, next]) {
-    expect(box.width, 'button width').toBeGreaterThanOrEqual(minimumTouchTarget)
-    expect(box.height, 'button height').toBeGreaterThanOrEqual(minimumTouchTarget)
-    expect(box.y, 'button top edge').toBeGreaterThanOrEqual(height / 2)
-    expect(box.y + box.height, 'button bottom edge').toBeLessThanOrEqual(height)
-  }
-  expect(gapBetween(previous, next), 'space between the buttons').toBeGreaterThanOrEqual(minimumTouchGap)
-})
+test('every control on a workout is at least 48 × 48 px, with 8 px between any two', async ({ page, request }) => {
+  await openEverything(page, request)
+  const controls = await page.locator('button, select, input, summary').evaluateAll((all) =>
+    all
+      .map((e) => ({ name: (e.getAttribute('aria-label') ?? e.textContent ?? '').trim().slice(0, 30), box: e.getBoundingClientRect() }))
+      .filter(({ box }) => box.width > 0 && box.height > 0)
+      .map(({ name, box }) => ({ name, left: box.left, top: box.top, right: box.right, bottom: box.bottom })),
+  )
+  const small = controls
+    .filter((c) => c.right - c.left < minimumTouchTarget || c.bottom - c.top < minimumTouchTarget)
+    .map((c) => `"${c.name}" at ${Math.round(c.right - c.left)} × ${Math.round(c.bottom - c.top)}`)
+  expect(small, 'controls under 48 × 48 px').toEqual([])
 
-test('the paging bar stays at the bottom without covering the last exercise', async ({ page }) => {
-  const view = workoutPage(page)
-  const { height } = page.viewportSize() ?? { height: 0 }
-  await page.goto('./')
-  await expect(view.exercises.first()).toBeVisible()
-  const barAtTop = await pagingBar(view.pager)
-  if (!barAtTop) throw new Error('no fixed bar around the paging buttons')
-  expect(Math.round(barAtTop.y + barAtTop.height), 'bar bottom edge at the top of the page').toBe(height)
-
-  const barAtEnd = await expectLastExerciseClear(page, view)
-  expect(Math.round(barAtEnd.y + barAtEnd.height), 'bar bottom edge at the end of the page').toBe(height)
+  const close: string[] = []
+  controls.forEach((a, i) =>
+    controls.slice(i + 1).forEach((b) => {
+      // The gap between two boxes: along the axis they are apart on, or below zero when they overlap.
+      const gap = Math.max(b.left - a.right, a.left - b.right, b.top - a.bottom, a.top - b.bottom)
+      if (gap < minimumGap - 0.5) close.push(`"${a.name}" and "${b.name}" ${Math.round(gap)} px apart`)
+    }),
+  )
+  expect(close, 'controls closer than 8 px').toEqual([])
 })
 
 // Text enlarged to 200% must lose nothing (WCAG 1.4.4). This sets Chromium's default font size, which
-// is what the browser's text-size setting changes: unlike a font size set by the page itself, it also
-// moves em-based media queries, as it does on the phone.
+// is what the browser's text-size setting changes, as it does on the phone.
 for (const scale of [1.5, 2]) {
-  test(`with text at ${scale * 100}%, the paging labels show in full, clear of the last exercise`, async ({ page }) => {
+  test(`with text at ${scale * 100}%, a workout still fits the screen width and no button or field is cut off`, async ({ page, request }) => {
     const cdp = await page.context().newCDPSession(page)
     await cdp.send('Page.setFontSizes', { fontSizes: { standard: 16 * scale } })
-    const view = workoutPage(page)
-    await page.goto('./')
-    await expect(view.exercises.first()).toBeVisible()
-    const bar = await pagingBar(view.pager)
-    if (!bar) throw new Error('no fixed bar around the paging buttons')
-    const items = { '"Previous workout"': view.previous, 'the position': view.position, '"Next workout"': view.next }
-    for (const [name, item] of Object.entries(items)) {
-      const { box, text } = await boxAndText(item)
-      expect(reachSideways(text, box), `${name}: text wider than its own box, in px`).toBeLessThanOrEqual(0.5)
-      expect(reachOutside(box, bar), `${name}: outside the bar or off the screen, in px`).toBeLessThanOrEqual(0.5)
-    }
-    await expectLastExerciseClear(page, view)
+    await openEverything(page, request)
+    expect(await sidewaysOverflow(page), 'page wider than the screen, in px').toBeLessThanOrEqual(0)
+    expect(await clippedControls(page.locator('button, input')), 'buttons and fields whose text is cut off').toEqual([])
   })
 }
 
 // A phone photo is as often upright as sideways, and the frame shows all of it either way: cropping
 // to fill would cut a standing lifter's head or feet off. Swapping one in must not move the page.
 test('shows a picture of any shape whole, in a frame that keeps its size', async ({ page }) => {
-  const view = workoutPage(page)
-  await page.goto('./')
-  // The first slot of the workout, whether it holds a photo or the marker for one still to come: both
-  // sit in the frame the page's own stylesheet gives them, which is what this measures.
-  const slot = view.exercises.first().getByRole('article').locator('img, [data-testid="missing-picture"]').first()
+  const view = await signInAndGenerate(page)
+  const slot = card(view.exercises.first()).pictures.first()
   const frame = await slot.boundingBox()
-  if (!frame) throw new Error('the first picture slot is not rendered')
+  if (!frame) throw new Error('the first picture is not rendered')
   expect(Math.abs(frame.width - frame.height), 'the frame is square, in px').toBeLessThanOrEqual(0.5)
-  const upright = await slot.evaluate(async (element: HTMLElement, source) => {
-    // A photo put into that same frame: the page has none of its own until the owner adds them.
-    const img = element.tagName === 'IMG' ? (element as HTMLImageElement) : new Image()
-    if (img !== element) element.replaceWith(img)
+  const upright = await slot.evaluate(async (img: HTMLImageElement, source) => {
     img.src = source
     await img.decode()
     const { width, height } = img.getBoundingClientRect()
@@ -171,15 +140,14 @@ test('shows a picture of any shape whole, in a frame that keeps its size', async
   expect(Math.abs(upright.height - frame.height), 'frame height, unchanged').toBeLessThanOrEqual(0.5)
 })
 
-test('the footer shows which build is live, uncovered', async ({ page }) => {
-  const view = workoutPage(page)
-  await page.goto('./')
+test('the footer shows which build is live, uncovered at the end of a workout', async ({ page }) => {
+  const view = await signInAndGenerate(page)
   await expect(view.buildId).toHaveText(new RegExp(`^Build ${buildCommit} · \\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2} UTC$`))
-  await scrollToPageEnd(page)
+  await view.buildId.scrollIntoViewIfNeeded()
   const uncovered = await view.buildId.evaluate((element) => {
     const { left, top, width, height } = element.getBoundingClientRect()
     const hit = document.elementFromPoint(left + width / 2, top + height / 2)
     return hit !== null && element.contains(hit)
   })
-  expect(uncovered, 'the build id is on screen and not under the paging bar').toBe(true)
+  expect(uncovered, 'the build id is on screen and not covered').toBe(true)
 })

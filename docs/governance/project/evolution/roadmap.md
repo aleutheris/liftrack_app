@@ -8,11 +8,12 @@ link it. Kept short by design.
 
 ## Current shape
 
-**Built:** the first slice (EPIC-260007).
-- A static Vite + React + TypeScript page on GitHub Pages.
-- It pages through a 12-week plan that `tools/generate_plan.py` computes offline from
-  `tools/rotation.json`, read from `content/`.
-- Nothing is stored, and there is no backend.
+**Built:**
+- The engine (EPIC-260010), live at `engine.liftrack.eu/api`.
+- The thin app (EPIC-260011, in progress): a static Vite + React + TypeScript page on GitHub Pages
+  that signs in, generates today's workout from the engine, logs each exercise and swaps one. The
+  first slice's 12-week pager, its plan generator and its content files were removed on
+  2026-12-11; `content/` keeps only the pictures and their credits.
 
 **Decided on 2026-12-09** ([ADR-260009](adr/ADR-260009.md)):
 - Liftrack splits into this thin app and its own engine, `liftrack_engine`: Python with Ariadne

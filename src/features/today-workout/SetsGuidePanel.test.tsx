@@ -1,19 +1,18 @@
 import { render, screen, within } from '@testing-library/react'
-import { WorkoutView } from './WorkoutView'
-import { threeWorkouts } from './test-support/fake-plan'
-import type { SetsGuide } from '../../workout/types'
+import { SetsGuidePanel } from './SetsGuidePanel'
+import type { Guide } from '../../engine-client'
 
-const guide: SetsGuide = {
+const guide: Guide = {
   title: 'How to do the sets',
   sections: [
-    { heading: 'The sets', table: { columns: ['Set', 'Weight'], rows: [['1', '60%'], ['4', '100%']] } },
-    { heading: 'Good to know', items: ['Round to the nearest weight.'] },
+    { heading: 'The sets', table: { columns: ['Set', 'Weight'], rows: [['1', '60%'], ['4', '100%']] }, items: null },
+    { heading: 'Good to know', table: null, items: ['Round to the nearest weight.'] },
   ],
 }
 
 describe('the sets guide', () => {
-  it('is closed when the workout opens, and shows every section when opened', () => {
-    const { container } = render(<WorkoutView workout={threeWorkouts[0]!} guide={guide} />)
+  it('is closed until tapped, and shows every section when opened', () => {
+    const { container } = render(<SetsGuidePanel guide={guide} />)
     const panel = container.querySelector('details')!
     expect(panel).not.toHaveAttribute('open')
     expect(within(panel).getByText('How to do the sets').tagName).toBe('SUMMARY')
@@ -26,15 +25,10 @@ describe('the sets guide', () => {
     expect(within(panel).getByText('Round to the nearest weight.')).toBeInTheDocument()
   })
 
-  it('sits between the workout name and the exercises', () => {
-    const { container } = render(<WorkoutView workout={threeWorkouts[0]!} guide={guide} />)
-    const order = [...container.children].map((el) => el.tagName)
-    expect(order).toEqual(['H1', 'DETAILS', 'OL'])
-  })
-
-  it('shows no panel when there is no guide', () => {
-    const { container } = render(<WorkoutView workout={threeWorkouts[0]!} />)
-    expect(container.querySelector('details')).toBeNull()
-    expect(screen.queryByText('How to do the sets')).toBeNull()
+  it('shows a section with neither a table nor a list as its heading alone', () => {
+    render(<SetsGuidePanel guide={{ title: 'Guide', sections: [{ heading: 'Rest', table: null, items: null }] }} />)
+    expect(screen.getByRole('heading', { name: 'Rest' })).toBeInTheDocument()
+    expect(screen.queryByRole('table')).toBeNull()
+    expect(screen.queryByRole('list')).toBeNull()
   })
 })

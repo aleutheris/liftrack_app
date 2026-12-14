@@ -31,6 +31,4 @@
   --content-width: 40rem;
 
   --tap-target: 3rem; /* 48 px: the smallest hit area REQ-QR-260001 allows */
-  --pager-bar-height: 4.5rem; /* the buttons and the position on one row */
-  --pager-bar-height-stacked: 5.25rem; /* large text: the position on a row of its own above them */
 }

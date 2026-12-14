@@ -56,14 +56,18 @@ source files above.
 
 ## 2. Architecture Instantiation
 
-**Built (EPIC-260007):**
-- `src/app-shell/` composes the page and shows the build id.
-- `src/features/today-workout/` is the read-only workout pager.
-- `src/workout/` holds the domain types and the source interface, and imports nothing.
-- `src/content-source/` is the interim file-backed source, handed to the app only by
-  `src/main.tsx`.
+**Built (EPIC-260011, tasks 2–7; the first slice's pager and file source were removed on 2026-12-11):**
+- `src/app-shell/` composes the page: sign-in first, Sign out, and the build id.
+- `src/features/session-access/` is the sign-in form and the token kept on the phone.
+- `src/features/today-workout/` is the filter, Generate, the six exercises, logging, Swap and the
+  sets guide.
+- `src/engine-client/` is the only seam onto the engine, and imports nothing outside itself.
+- `src/pictures/` looks a picture up by the name the engine gives; it alone reads `content/`, which
+  now holds only the pictures and their credits.
+- `src/main.tsx` hands the app the engine client, the token store and the pictures.
 
 `src/architecture.test.ts` fails the unit suite on any import that crosses these boundaries.
+`ui-primitives` is not built yet: nothing is shared between the slices so far.
 
 **Target (EPIC-260011):**
 
@@ -71,7 +75,7 @@ source files above.
   - `app-shell`: layout, the sign-in gate, the build id.
   - `session-access`: sign-in and the stored token.
   - `today-workout`: the filter, Generate, logging and swaps.
-  - `engine-client`: the single seam onto the engine's GraphQL contract, replacing
+  - `engine-client`: the single seam onto the engine's GraphQL contract, which replaced
     `content-source`.
   - `ui-primitives`: shared presentation with no domain knowledge.
 - **Allowed dependency directions:**
@@ -107,7 +111,10 @@ All contract changes must use `docs/governance/generic/templates/interface-chang
 
 ## 4. Verification Instantiation
 
-**Today:** the first slice's checks run on every push (§5).
+**Today (EPIC-260011):** every critical flow and every acceptance criterion of the active requirements
+is checked on every push (§5), end to end against a local engine where the criterion says so; the two
+a test cannot show (no hover or gesture, no analytics) are checked by a search of the source. Each
+requirement names its checks under "Verified by".
 
 **Target:**
 
@@ -134,18 +141,17 @@ All contract changes must use `docs/governance/generic/templates/interface-chang
 
 ## 5. Delivery Instantiation
 
-**Built (EPIC-260007):** `.github/workflows/deploy.yml` runs on every push to `main`, in three
+**Built (EPIC-260007; the engine address added by EPIC-260011):** `.github/workflows/deploy.yml` runs on every push to `main`, in three
 jobs. Each runs only if the one before passed, so a failure before `deploy` publishes nothing.
-1. `build` (read-only): lint, strict type check, unit, component and content checks at 100%
-   coverage, the build, and the end-to-end check on that build served under a sub-path.
+1. `build` (read-only): lint, strict type check, unit and component tests and the pictures check
+   at 100% coverage, the build with the engine address, and the end-to-end check on that build
+   served under a sub-path, against a local engine checked out with a read-only deploy key.
 2. `deploy`: the only job allowed to publish, to GitHub Pages.
 3. `check-live-site` (read-only): fetches the live page and every file it references, and requires
    the deployed build id.
 
 **Target:**
 
-- **The app pipeline** gains the engine endpoint (build-time, `https://` only) and runs the
-  end-to-end tests against a local engine (EPIC-260011).
 - **The engine deploys on its own,** like crystord_engine: a Docker image loaded on the owner's
   server, behind Traefik with a Let's Encrypt certificate, at `https://engine.liftrack.eu/api`. The
   user data lives in a volume that a deploy never touches; a deploy may only update the settings

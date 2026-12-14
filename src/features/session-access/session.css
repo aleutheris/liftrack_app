@@ -1,0 +1,55 @@
+.sign-in {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.sign-in h1 {
+  margin: 0;
+  font-size: var(--text-heading);
+}
+
+.sign-in label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-weight: 600;
+}
+
+/* 16 px or more, so a phone does not zoom in on focus; 48 px high for a thumb (REQ-QR-260001). */
+.sign-in input {
+  min-height: var(--tap-target);
+  padding: 0 var(--space-3);
+  font: inherit;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.sign-in button {
+  min-height: var(--tap-target);
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--color-action);
+  color: var(--color-on-action);
+  font-weight: 600;
+}
+
+.sign-in button:disabled {
+  background: var(--color-action-disabled);
+  color: var(--color-on-action-disabled);
+}
+
+.sign-in input:focus-visible,
+.sign-in button:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.sign-in-problem {
+  margin: 0;
+  font-weight: 600;
+}

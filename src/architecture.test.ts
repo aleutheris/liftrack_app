@@ -43,7 +43,8 @@ function moduleOf(path: string): string {
   const [top, area, slice] = path.split('/')
   if (top !== 'src') return top === 'content' ? 'content' : 'outside-src'
   if (area === 'features') return `features/${slice}`
-  return path.split('/').length === 2 ? 'src' : (area ?? 'src')
+  // `src/main.tsx` is a root file; `src/engine-client` (a folder's index) is that module.
+  return path.split('/').length === 2 && (area ?? '').includes('.') ? 'src' : (area ?? 'src')
 }
 
 function edgesOf(files: Record<string, string>): Edge[] {
@@ -63,41 +64,35 @@ function violations(rule: Rule, edges: Edge[]): string[] {
 
 const rules: Rule[] = [
   {
-    name: 'src/workout imports nothing outside itself',
-    applies: (e) => e.from === 'workout',
-    allows: (e) => e.to === 'workout',
-    counterexample: { 'src/workout/types.ts': "import type { X } from '../features/today-workout/x'" },
+    name: 'src/engine-client imports nothing outside itself',
+    applies: (e) => e.from === 'engine-client',
+    allows: (e) => e.to === 'engine-client',
+    counterexample: { 'src/engine-client/engine-client.ts': "import { App } from '../app-shell/App'" },
   },
   {
-    name: 'src/content-source never imports a feature or the app shell',
-    applies: (e) => e.from === 'content-source',
-    allows: (e) => !e.to.startsWith('features/') && e.to !== 'app-shell',
-    counterexample: { 'src/content-source/source.ts': "import { App } from '../app-shell/App'" },
-  },
-  {
-    name: 'a feature imports only its own slice, src/workout and src/ui-primitives',
+    name: 'a feature imports only its own slice, src/engine-client, src/pictures and src/ui-primitives',
     applies: (e) => e.from.startsWith('features/'),
-    allows: (e) => e.to === e.from || e.to === 'workout' || e.to === 'ui-primitives',
-    counterexample: { 'src/features/today-workout/workout.tsx': "import { source } from '../../content-source/source'" },
+    allows: (e) => [e.from, 'engine-client', 'pictures', 'ui-primitives'].includes(e.to),
+    counterexample: { 'src/features/today-workout/workout.tsx': "import { App } from '../../app-shell/App'" },
   },
   {
     name: 'src/ui-primitives imports nothing project-specific',
     applies: (e) => e.from === 'ui-primitives',
     allows: (e) => e.to === 'ui-primitives',
-    counterexample: { 'src/ui-primitives/button.tsx': "import type { Exercise } from '../workout/types'" },
+    counterexample: { 'src/ui-primitives/button.tsx': "import type { Workout } from '../engine-client/types'" },
   },
   {
-    name: 'only src/main.tsx imports src/content-source from outside it',
-    applies: (e) => e.file !== 'src/main.tsx' && e.from !== 'content-source',
-    allows: (e) => e.to !== 'content-source',
-    counterexample: { 'src/app-shell/App.tsx': "const s = await import('../content-source/source')" },
+    name: 'src/pictures imports nothing of the project but content/',
+    applies: (e) => e.from === 'pictures',
+    allows: (e) => e.to === 'pictures' || e.to === 'content',
+    counterexample: { 'src/pictures/index.ts': "import { App } from '../app-shell/App'" },
   },
   {
-    // ADR-260008's rollback deletes content/ with the file-backed source and nothing else.
-    name: 'only src/content-source reads content/',
-    applies: (e) => e.from !== 'content-source',
+    // The engine serves the workouts (ADR-260009); content/ holds only the pictures and their credits.
+    name: 'only src/pictures reads content/',
+    applies: (e) => e.from !== 'pictures',
     allows: (e) => e.to !== 'content',
-    counterexample: { 'src/app-shell/App.tsx': "import plan from '../../content/plan.json'" },
+    counterexample: { 'src/app-shell/App.tsx': "import credits from '../../content/picture-credits.json'" },
   },
 ]
 
@@ -116,8 +111,14 @@ describe('module boundaries', () => {
     expect(violations(rule, edgesOf(rule.counterexample))).toHaveLength(1)
   })
 
+  it('checks an import of a folder by the module it names', () => {
+    const rule = rules.find((r) => r.name.startsWith('a feature imports only'))!
+    const files = { 'src/features/today-workout/page.ts': "import { App } from '../../app-shell'" }
+    expect(violations(rule, edgesOf(files))).toHaveLength(1)
+  })
+
   it('reads the source of every module', () => {
-    expect(Object.keys(projectFiles)).toEqual(expect.arrayContaining(['src/main.tsx', 'src/workout/types.ts']))
+    expect(Object.keys(projectFiles)).toEqual(expect.arrayContaining(['src/main.tsx', 'src/engine-client/index.ts', 'src/pictures/index.ts']))
   })
 
   it('finds every form of import', () => {

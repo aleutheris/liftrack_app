@@ -1,61 +1,39 @@
 # Liftrack
 
-> **Direction changed on 2026-12-09.** Liftrack is being split into a thin app and its own backend, `liftrack_engine` ([ADR-260009](docs/governance/project/evolution/adr/ADR-260009.md)); it no longer targets the Crystord Engine. "Current state" below still describes the live page. Everything this file says about Crystord is out of date until [EPIC-260011](docs/governance/project/evolution/epics/EPIC-260011.md) rewrites it.
-
 A web app for tracking weight-lifting workouts at the gym.
 
 The problem, in the owner's terms: **when you go to the gym you want to know which exercises to
 do that day, how many sequences and how many reps — all of it planned upfront — and you want to
 save the sequences and reps you actually did, with the weight for each one.** "Sequence" is the
-owner's word for what the gym calls a *set*; the terminology is settled once, for the owner to
-correct, in `ADR-260001`.
+owner's word for what the gym calls a *set*.
 
-Liftrack stores nothing itself. It is a browser client for an existing backend, the **Crystord
-Engine** GraphQL API, which owns the data.
+Liftrack is two parts ([ADR-260009](docs/governance/project/evolution/adr/ADR-260009.md)):
 
-## Current state — the workouts page
+- **this app**, a static page published to GitHub Pages, which shows the workout and sends what was
+  done;
+- **the engine**, `liftrack_engine`, a separate and private repository: a GraphQL API that
+  generates each workout from what the lifter saved, and stores what the lifter logs. It runs at
+  `https://engine.liftrack.eu/api`.
 
-The first slice, [`EPIC-260007`](docs/governance/project/evolution/epics/EPIC-260007.md), is a
-static page published to GitHub Pages. It shows the planned workouts, one workout per page, in
-the order they are written in the content files:
+The app stores nothing but the sign-in token. The exercises, their cues and the names of their
+pictures, the filters, the sets guide and the history all live in the engine.
 
-- the workout's name, then its exercises in order;
-- for each exercise: its name, a one-line cue, two pictures of how to do it, and the sets and reps
-  — for example "4 sets × 10 reps", "3 sets × 8–12 reps" or "4 sets × 10 reps per leg";
-- "Previous workout" and "Next workout" buttons in a bar at the bottom of the screen, within thumb reach,
-  with "Workout 2 of 3" between them;
-- the workout being viewed in the address (`…/#workout-2`), so a reload or a phone restoring the tab stays
-  on it; an address naming no workout shows the first workout;
-- a footer with the build id — the commit and the time it was built.
+## Current state — today's workout
 
-The page only reads. There is no sign-in, no backend and no logging of what was done yet; the
-content lives in files in this repository until the backend replaces them (`ADR-260008`). The
-programme's rationale lives in the owner's private notes, which are deliberately kept out of this
-repository; the workouts themselves are in `content/plan.json`.
+[`EPIC-260011`](docs/governance/project/evolution/epics/EPIC-260011.md) is replacing the first
+slice's paged 12-week plan with a client of the engine. On a phone the page:
 
-**Little else is ratified yet.** The owner has accepted the workout domain model (`ADR-260001`),
-the frontend stack (`ADR-260007`: TypeScript, React and Vite) and the first slice's file-based
-content (`ADR-260008`). Every other record is a draft for the owner to accept, amend or reject,
-and each index holds its records' status. Nothing has been measured against a running backend.
+- asks for a sign-in first, and keeps the token on the phone until **Sign out**;
+- offers the filters (such as Upper 1 or Legs) with today's suggested, and **Generate** fills six
+  exercises; a reload shows the same workout;
+- shows each exercise's name, a one-line cue, two pictures, the sets and reps ("4 sets × 10 reps"),
+  last time's set, and a "Light weight only" badge where the engine marks one;
+- logs the last set of each exercise: reps start at the default and weight at last time's, the −
+  and + buttons move by the engine's step, a second entry records a drop set, and **Save** sends it;
+- **Swap** replaces an exercise not yet saved, chosen by group, muscle and exercise;
+- shows the "How to do the sets" guide, closed until tapped, and a footer with the build id.
 
-## The backend
-
-Liftrack consumes the Crystord Engine GraphQL API — a single endpoint, bearer-token
-authenticated, which stores data as *atoms* carrying labels, typed content, bonds and category
-assignments. Liftrack is a consumer of that interface and changes nothing in it.
-
-**The backend is a moving target, and that is a design input rather than an inconvenience.** Its
-own project has work in flight that would change what Liftrack can ask for — notably a filed but
-undecided request to give atoms a creation timestamp, date-range filtering and client-reachable
-result paging. Liftrack is written to keep today's workarounds thin and removable, and to push
-its own consumer-backed asks into that project's change process instead of silently absorbing
-the gaps. Those asks live in `docs/governance/project/evolution/icr/`; the decision on every one
-of them belongs to the Crystord Engine project owner, not to Liftrack.
-
-[`docs/backend/`](docs/backend/) holds a **vendored copy** of the backend's published contract
-material — the GraphQL schema and the user guide, taken at schema `9.3.0`. It is read-only
-evidence, not authority: the authority is the running backend, confirmed with its `schemaInfo`
-query. See [`docs/backend/README.md`](docs/backend/README.md).
+A sign-in lost mid-workout asks for it again above the page and keeps whatever was typed.
 
 ## Governance
 
@@ -76,18 +54,16 @@ own:
 ```
 README.md                      this file
 CLAUDE.md                      thin pointer to docs/governance/
-content/                       what the page shows — edit these
-  plan.json                    the planned workouts, in paging order
-  exercises.json               the exercise catalogue: names, cues, pictures
-  pictures/                    two pictures per exercise
+content/                       what the app keeps of the content
+  pictures/                    two pictures per exercise; the engine names them
   picture-credits.json         who made each picture taken from elsewhere, and its license
-  guide.json                   the "How to do the sets" panel shown on every workout (optional)
 src/
-  main.tsx                     entry point: gives the app the file-backed content source
-  workout/                     domain types and the WorkoutSource interface (imports nothing)
-  content-source/              reads content/, checks it, and answers WorkoutSource
-  features/today-workout/      the workout pager and the workout view, with their styles
-  app-shell/                   the app's composition and the build-id footer
+  main.tsx                     entry point: gives the app the engine client, the token store and the pictures
+  engine-client/               the engine's address check, its contract's types and the client
+  pictures/                    looks a picture up by the name the engine gives, with its credit
+  features/session-access/     the sign-in form and the token kept on the phone
+  features/today-workout/      the filter, Generate, the exercises, logging, Swap and the sets guide
+  app-shell/                   the app's composition, Sign out and the build-id footer
   styles/                      tokens.css (every colour) and the base page styles
   architecture.test.ts         fails the tests if an import crosses a module boundary
 e2e/                           end-to-end checks on the built site (Playwright)
@@ -104,10 +80,8 @@ vite.config.ts, tsconfig*.json, eslint.config.js, playwright.config.ts
   workflows/deploy.yml         checks and builds, publishes to Pages, then checks the live site
   copilot-instructions.md      thin pointer to docs/governance/
 docs/
-  backend/                     vendored backend evidence (read-only)
-    README.md                  provenance and refresh rules
-    schema.graphql             Crystord Engine GraphQL schema, 9.3.0
-    backend-user-guide.md      Crystord Engine user guide, 9.3.0
+  backend/                     evidence about the Crystord Engine, the backend Liftrack no longer
+                               targets; kept until the records it supports are archived
   governance/
     README.md                  governance entry point and loading rules
     CHANGELOG.md               shared governance model's release notes
@@ -122,12 +96,9 @@ for that record type's status.
 
 ### Sibling repositories
 
-Two sibling repositories are read for reference and never edited from here. `crystord_engine` is
-the backend Liftrack consumes — a separate project with its own owner and its own governance.
-`projecter` is the upstream source of the generic governance; changing it is a change to shared
-policy and needs explicit consent in that repository. Neither is a build- or review-time
-dependency of Liftrack: that is why `docs/backend/` vendors the backend evidence Liftrack
-actually relies on.
+`liftrack_engine` is Liftrack's own engine, with its own governance; its GraphQL contract is the
+interface this app is written against. `projecter` is the upstream source of the generic
+governance; changing it is a change to shared policy and needs explicit consent in that repository.
 
 ## Getting started
 
@@ -143,7 +114,9 @@ npm ci         # install exactly what package-lock.json lists
 npm run dev    # serve the page at the address Vite prints, usually http://localhost:5173/
 ```
 
-The dev server reloads the page when you save a file in `content/` or `src/`.
+The dev server talks to an engine at `http://localhost:5675/api`. Start one from `liftrack_engine`
+with `./serve`, allowing the dev server's address: `LIFTRACK_ALLOWED_ORIGIN=http://localhost:5173`.
+To use another engine, set `LIFTRACK_ENGINE_URL` before `npm run dev`.
 
 ### Checks
 
@@ -153,25 +126,47 @@ CI runs these in this order, and publishes only if all of them pass.
 | --- | --- |
 | `npm run lint` | ESLint over the whole repository |
 | `npm run typecheck` | TypeScript, strict mode |
-| `npm test` | unit and component tests, the content check (both picture budgets included), the module boundaries |
+| `npm test` | unit and component tests, the check over `content/pictures/` and its credits, the module boundaries |
 | `npm run test:coverage` | the same tests, failing if any line or branch of `src/`, or of the two `scripts/` modules the live-site check is built from, goes untested |
-| `npm run build` | builds the site into `dist/` |
+| `npm run build` | builds the site into `dist/`; needs `LIFTRACK_ENGINE_URL`, the engine's `https://` address (or `http://localhost:5675/api` for a local engine); the page's Content-Security-Policy lets it send requests to that origin only |
 | `npm run test:e2e` | end-to-end checks on the built site (Playwright) |
 
 `npm run test:e2e` does **not** build: it serves the `dist/` that already exists, so run
 `npm run build` first, and again after every change. It serves the site under `/liftrack/`, the
-way GitHub Pages serves a project site, on a 360 × 640 touch screen, and checks that:
+way GitHub Pages serves a project site, on a 360 × 640 touch screen, and starts a local engine on
+port 5685 with a fresh data folder. Whatever address the build was made with, the page's requests to
+it go to that local engine, and any other request that would leave the machine fails the test, so a
+run never touches the live engine. Each test starts with no saved workouts; the engine serves the
+demo user's settings with one exercise given a range of reps and the light label, so both can be
+seen. Some tests hold, cut off or answer a request to the engine themselves (`e2e/engine-stub.ts`).
+Each active requirement names the checks that verify it, under "Verified by". By file:
 
-- every workout in `content/plan.json`, opened at its own address, shows the right exercises, cues,
-  sets, reps and both pictures loaded, and tapping "Next workout" reaches every workout in order;
-- every picture is shown whole in a square frame that keeps its size, so an upright photo is
-  neither cropped nor able to move the page;
-- a reload keeps the workout, and an unknown `#…` shows the first workout;
-- the text sizes, contrast and button sizes meet `REQ-QR-260001`, and with the browser's text
-  size at 150% and 200% the paging buttons still show their labels in full;
-- the footer names the commit being deployed (a local build says `local`);
-- no request fails and no error is logged;
-- the JS and CSS stay within 250 KB compressed.
+- `sign-in.spec.ts`: the empty form, sign-in that lasts a reload, a wrong password, a sign-in lost
+  at Save that loses nothing typed, and Sign out on the phone and on the engine;
+- `today.spec.ts`: the weekday's filter, the engine's six in its order with everything each shows,
+  pictures loaded, another filter before any save, the same six after a reload, the sets guide, and
+  the phone's own date on a phone ahead of UTC;
+- `logging.spec.ts`: one tap to save, where logging starts, the engine's step, six taps with no
+  keyboard, saving again, what cannot be saved, and last time's set on a later day;
+- `saving.spec.ts`: "Saving…" until the engine answers, an engine out of reach, an unexpected
+  refusal, no answer after 10 seconds, and every save found again in a new tab;
+- `swap.spec.ts`: where Swap opens, parked and taken exercises, a swap across muscles kept after a
+  reload, and the swapped-in exercise's own prescription;
+- `failures.spec.ts`: a lost sign-in, an engine out of reach and a refused date, on opening;
+- `security.spec.ts`: a whole session asks only the site and the engine, the token is in no address
+  or console message, and the page's Content-Security-Policy is enforced;
+- `timing.spec.ts`: Generate, Save and a cold open within `REQ-QR-260002`'s budgets on Slow 4G;
+- `layout.spec.ts`: text sizes, contrast, controls at least 48 × 48 px and 8 px apart, the page
+  within the screen's width at 100%, 150% and 200% text, pictures shown whole, and the build id;
+- `catalogue-pictures.spec.ts`: every picture the engine's catalogue names is in `content/pictures/`;
+- `payload.spec.ts`: the JS and CSS within 250 KB compressed, no credential in any built file, and
+  the built page's policy;
+- every test: no request fails, none leaves for another origin, and no error is logged.
+
+It needs a checkout of `liftrack_engine` with its Python environment: beside this repository or
+inside it as `liftrack_engine/` (git-ignored), or wherever `LIFTRACK_ENGINE_DIR` points; the Python is
+`.venv/bin/python` there, or `LIFTRACK_ENGINE_PYTHON`. Build with the same `LIFTRACK_ENGINE_URL` you
+run the tests with: unset, both mean `http://localhost:5675/api`.
 
 Before the first end-to-end run on a new machine, install the browser: `npx playwright install
 chromium`. When a check fails, `npx playwright show-report` opens the report.
@@ -186,68 +181,20 @@ PAGE_URL=<site>/ GITHUB_SHA=<commit> CHECK_DEADLINE_SECONDS=0 CHECK_INTERVAL_SEC
 Both settings are required. A deadline of 0 leaves no room for a second attempt, so that is the
 one-shot form; CI gives the check a retry window instead, described below.
 
-### Editing the workouts
+### Changing the workouts
 
-The workouts are in `content/plan.json`, in the order the page shows them. To add a workout, add an
-entry to `workouts`; its position in the list is its page:
-
-```json
-{ "workouts": [
-    { "id": "workout-4", "name": "Workout 4 — type B", "exercises": [
-        { "exercise": "bulgarian-split-squat", "sets": 4, "reps": 10, "per": "leg" },
-        { "exercise": "dumbbell-romanian-deadlift", "sets": 3, "reps": { "min": 8, "max": 12 } } ] } ] }
-```
-
-- `id` — a slug (lowercase letters and digits joined by hyphens, like `workout-4`), different from
-  every other workout's. It appears in the address as `#workout-4`.
-- `name` — the workout's heading.
-- `exercises` — the exercises in the order they are done. Each has:
-  - `exercise` — the exercise's key in `content/exercises.json`;
-  - `sets` — a whole number, 1 or more;
-  - `reps` — a whole number, or a range `{ "min": 8, "max": 12 }` shown as "8–12 reps";
-  - `per` — optional: `"leg"`, `"arm"` or `"side"` when the reps count each side separately,
-    shown as "10 reps per leg".
-
-The exercises are in `content/exercises.json`, keyed by a slug that `plan.json` refers to. To add
-an exercise, add an entry under a key that is not in the file yet:
-
-```json
-"hack-squat": {
-  "name": "Hack squat",
-  "cue": "Back and hips against the pad",
-  "pictures": ["hack-squat-1.webp", "hack-squat-2.webp"]
-}
-```
-
-- the key — a slug, like `hack-squat`, and a new one: a repeated key would silently replace the
-  earlier entry, so the content check rejects any key repeated inside one object.
-- `name` — shown above the exercise's pictures.
-- `cue` — optional, one line. Leave the field out rather than leaving it empty.
-- `load` — optional, only `"light"`: the page shows a "Light weight only" badge by the name, for an exercise
-  that is worth doing only with a very light weight (ICR-260006). Leave the field out for no badge.
-- `pictures` — optional: up to two different file names from `content/pictures/`, in the order
-  they are shown. Leave the field out until a photo exists; the page shows "Photo 1 missing" in
-  that slot and the rest of the workout shows as usual.
-
-**Invalid content fails CI and is never published.** The content check rejects a plan with no
-workouts; a workout id that is not a slug or is used twice; a workout with no name or no exercises; an
-exercise key that `exercises.json` does not have; sets or reps that are not whole numbers of 1 or
-more; a range whose `min` is above its `max`; a `per` other than leg, arm or side; a key in
-`exercises.json` that is not a slug; an exercise with a `load` other than `light`; an exercise without a name, with more than two pictures or
-naming the same picture file twice; an empty cue; a picture file that is missing, too large,
-of the wrong type or not plainly named; a workout whose pictures weigh too much together; any field
-not listed above, so a misspelt key is caught; and any key repeated inside one object, in either
-file. Run `npm test` to see the same result before you push.
+The workouts are no longer written here. The engine generates each one from the lifter's settings
+and what was saved; the exercises, their cues and the names of their pictures are in the engine's
+catalogue, and the filters and the sets guide in the lifter's settings. Change them in
+`liftrack_engine`, whose deploy checks the settings against the catalogue.
 
 ### Adding pictures
 
-Each exercise has two pictures in `content/pictures/`:
+The engine names each exercise's two pictures; the files themselves stay in `content/pictures/`, so
+the page loads them from GitHub Pages. Each picture must be:
 
-- at most **100 KB each** — a phone photo is several megabytes and must be resized first;
-- and at most **1500 KB for one workout's pictures together**, a file counting once where two of the
-  workout's exercises share it; a seven-exercise workout has 14 pictures, so 100 KB each is the
-  ceiling, and at that size the per-picture limit is the one that binds — the workout total
-  catches a workout that grows, with an eighth exercise or with exercises that stop sharing pictures;
+- at most **100 KB** — a phone photo is several megabytes and must be resized first. A workout shows
+  six exercises, so at most 12 pictures, 1.2 MB together;
 - `.webp`, `.jpg`, `.jpeg`, `.png`, `.avif` or `.svg`;
 - named with letters, digits, `.`, `_` and `-` only, starting with a letter or digit, and placed
   directly in `content/pictures/`, not in a folder — for every file there, used or not, as the
@@ -263,18 +210,14 @@ Each exercise has two pictures in `content/pictures/`:
 - **any shape** — upright, sideways or square. The page gives every picture the same square frame
   and shows all of it inside, so nothing is cropped and no photo needs trimming first.
 
-`npm test` and CI check both limits against the real files, so a picture over 100 KB, or a workout
-whose pictures pass 1500 KB together, fails the build and is never published.
+`npm test` and CI check these rules against the real files, so a picture that breaks one fails the
+build and is never published. The limit is `PICTURE_BYTES_MAX` in
+`src/pictures/real-pictures.node.test.ts`; it was 40 KB until 2026-09-29, and was raised so real
+photos can go in without resizing first.
 
-The limits were 40 KB and 600 KB until 2026-09-29, which held a workout's cold open on a slow mobile
-connection (1.6 Mbps) to about 4 s. They were raised so real photos can go in without resizing first;
-on that connection a workout of 100 KB pictures shows its text in about 1 s but takes about 7 s to
-finish loading. To lower them again, change `PICTURE_BYTES_MAX` in
-`src/content-source/validate-catalogue.ts` and `WORKOUT_PICTURE_BYTES_MAX` in
-`src/content-source/validate-workout-pictures.ts`.
-
-An exercise with no picture yet shows "Photo 1 missing" and "Photo 2 missing". To add one, put the
-file in `content/pictures/` and add its name to that exercise's `pictures`.
+A picture the engine names but that is not in `content/pictures/` shows as "Photo 1 missing" or
+"Photo 2 missing", and the rest of the workout shows as usual. To add one, put the file in
+`content/pictures/` under the name the engine's catalogue gives it.
 
 ### How the pictures are made
 
@@ -310,43 +253,25 @@ A picture taken from somewhere else — not your own photo — needs an entry in
 ```
 
 The page shows it under the picture as "author · license", linking to the source and the license,
-which is what attribution licenses such as CC BY-SA ask for. Both links must be `https://`, and a
-credit for a file not in `content/pictures/` fails `npm test` and CI. Your own photos need no entry.
-Only use pictures whose license allows publishing them on a public site. No picture needs a credit
-at the moment, so the file is `{}`: every picture is a drawing made for this app (see "How the
-pictures are made").
-
-A picture whose name is given but whose file is not there shows on the page as "Photo N missing",
-like an empty slot, so the workouts always load. `npm test` and CI still fail it, so a typo is never
-published — run `npm test` before you push, as the page alone will not show the mistake.
-
-### The sets guide
-
-`content/guide.json` is the "How to do the sets" panel: closed at the top of every workout, one tap to
-open. Delete the file and the panel disappears. It holds a `title` and `sections`; each section has a
-`heading` and either a `table` or `items`:
-
-```json
-{ "title": "How to do the sets",
-  "sections": [
-    { "heading": "The four sets",
-      "table": { "columns": ["Set", "Weight"], "rows": [["1", "60%"], ["4", "100%"]] } },
-    { "heading": "Good to know", "items": ["Round to the nearest weight."] } ] }
-```
-
-Every row needs one cell per column, and no cell or line may be empty. `npm test` and CI fail any
-mistake; the page itself leaves a broken guide out rather than hide the workouts. The site is public:
-keep training rules here and health details in your private notes.
+which is what attribution licenses such as CC BY-SA ask for. Every entry needs exactly those four
+fields, none empty; both links must be `https://`; and a credit for a file not in
+`content/pictures/` fails `npm test` and CI. Your own photos need no entry. Only use pictures whose
+license allows publishing them on a public site. No picture needs a credit at the moment, so the
+file is `{}`: every picture is a drawing made for this app (see "How the pictures are made").
 
 ### Deploying
 
 1. Create the GitHub repository and push this one to it.
 2. In the repository's **Settings → Pages**, set **Source** to **GitHub Actions**.
+   The build checks out the private engine with a read-only deploy key: generate a key pair, add the
+   public key to `liftrack_engine` under **Settings → Deploy keys** (read access only), and the
+   private key to this repository under **Settings → Secrets and variables → Actions** as
+   `LIFTRACK_ENGINE_DEPLOY_KEY`.
 3. Push to `main`. The workflow in `.github/workflows/deploy.yml` runs three jobs, each only if
    the one before passed. You can also start it by hand from the **Actions** tab.
-   - **build** lints, type-checks, runs the tests and the content check, builds, and runs the
-     end-to-end checks on that build. It has read-only rights, so neither the installed packages
-     nor the tests can change the site. If it fails, nothing is published and the site keeps the
+   - **build** lints, type-checks, runs the tests and the pictures check, builds, checks out the
+     engine, and runs the end-to-end checks on that build against it. It has read-only rights, so
+     neither the installed packages nor the tests can change the site. If it fails, nothing is published and the site keeps the
      previous build; a failed end-to-end run attaches its report to the workflow run.
    - **deploy** publishes the build that passed to GitHub Pages. It is the only job with the
      rights to publish.
@@ -365,8 +290,11 @@ keep training rules here and health details in your private notes.
    <commit> · <time>`) tells you which commit is live. The live-site check already compares it with
    the commit that was pushed, so checking it by eye is optional.
 
-**Everything published is public**: the plan, the cues and the pictures can be seen by anyone who
-has the address. Nothing private belongs in `content/`.
+The engine is deployed from its own repository. It answers only the one browser origin it is
+configured for, so the Pages address and the engine's `LIFTRACK_ALLOWED_ORIGIN` must match.
+
+**Everything published is public**: the page, its code and the pictures can be seen by anyone who
+has the address. Nothing private belongs in `content/` or `src/`.
 
 **The repository is public too.** On GitHub Free, Pages publishes only from a public repository,
 so every committed file and its full history can be read by anyone. Deleting a file in a later
