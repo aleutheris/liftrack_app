@@ -28,3 +28,6 @@ program-context.md
 
 # The engine's own repository, symlinked here while EPIC-260010 builds it — never committed
 /liftrack_engine
+
+# A sibling project, symlinked here for reference only — never committed
+/crystord_engine
