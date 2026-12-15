@@ -255,6 +255,7 @@ Tiers and budget guardrails follow `framework.md` §8, named per tier below.
 - `docs/governance/project/evolution/contracts/*` + `contract-index.md`
 - `docs/governance/project/evolution/roadmap.md`
 - `docs/governance/project/learnings/*` + `learning-index.md`
-- the engine's governance, under `liftrack_engine/docs/governance/`, once EPIC-260010 sets it up
-- `docs/backend/*`: historical only, the vendored Crystord material behind the withdrawn contract
+- the engine's governance, under `liftrack_engine/docs/governance/`
+- `*/superseded/*`: archived records, for audit only — including `contracts/superseded/crystord-evidence/`, the vendored
+  Crystord material behind the withdrawn contract (formerly `docs/backend/`)
 - `docs/governance/generic/templates/*`: only when creating or filling out the matching record

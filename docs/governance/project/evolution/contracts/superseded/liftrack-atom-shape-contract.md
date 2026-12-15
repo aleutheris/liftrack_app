@@ -1,6 +1,6 @@
 # Contract: `liftrack-atom-shape-contract` — Liftrack atom shape
 
-> **Withdrawn 2026-12-09** by the owner's decision recorded in [ADR-260009](../adr/ADR-260009.md): Liftrack writes no atoms; its data lives in its own engine. Kept for audit; the file moves to `superseded/` once no active record references it ([EPIC-260011](../epics/EPIC-260011.md)).
+> **Withdrawn 2026-12-09** by the owner's decision recorded in [ADR-260009](../../adr/ADR-260009.md): Liftrack writes no atoms; its data lives in its own engine. Kept for audit; the file moves to `superseded/` once no active record references it ([EPIC-260011](../../epics/EPIC-260011.md)).
 
 A boundary contract — the standing agreement on the exact shape of the atoms Liftrack writes into
 Crystord Engine and reads back. Changes to it require an ICR (`framework.md` §3). Status values:
@@ -11,7 +11,7 @@ see `docs/governance/generic/process/artifact-model.md`.
 - Type: database schema
 - Owner: the Liftrack web client — it is the only writer and the only reader of this shape.
 
-> **Status note (2026-09-12, updated same day).** [ADR-260001](../adr/ADR-260001.md) is now
+> **Status note (2026-09-12, updated same day).** [ADR-260001](../../adr/superseded/ADR-260001.md) is now
 > `Accepted` — the owner accepted it without amendment — which resolves **O3** below: the §8
 > arithmetic (3 sessions/week, 6 exercises, 4 sets) stands as the owner did not dispute it when
 > asked to accept, amend or reject the ADR it is argued from. This record still cannot reach
@@ -378,7 +378,7 @@ server-side in any shape, because an atom takes at most one value per category d
   session create only, read by exactly one query path, and referenced by nothing else — removing
   it is a client-side edit and no data migration, since historical atoms keep a harmless extra
   label. **`LiftD<YYYYMMDD>` is not a seam and does not go away** (I11).
-- **This record moves with [ADR-260001](../adr/ADR-260001.md).** A change to the shape is an
+- **This record moves with [ADR-260001](../../adr/superseded/ADR-260001.md).** A change to the shape is an
   amendment to both, reviewed by the owner, never a quiet edit.
 
 ### Open items — this contract cannot reach `Active` while they stand
@@ -434,26 +434,26 @@ assertion with a positive control.
 
 ## Traceability
 
-- Related requirements: [REQ-FR-260002](../requirements/REQ-FR-260002.md) (upfront plan
-  authoring), [REQ-FR-260003](../requirements/REQ-FR-260003.md) (today's workout presentation),
-  [REQ-FR-260004](../requirements/REQ-FR-260004.md) (set-level logging of reps and weight),
-  [REQ-FR-260005](../requirements/REQ-FR-260005.md) (durable persistence and retrieval),
-  [REQ-CR-260003](../requirements/REQ-CR-260003.md) (no silent truncation of a bounded result
+- Related requirements: [REQ-FR-260002](../../requirements/superseded/REQ-FR-260002.md) (upfront plan
+  authoring), [REQ-FR-260003](../../requirements/REQ-FR-260003.md) (today's workout presentation),
+  [REQ-FR-260004](../../requirements/REQ-FR-260004.md) (set-level logging of reps and weight),
+  [REQ-FR-260005](../../requirements/REQ-FR-260005.md) (durable persistence and retrieval),
+  [REQ-CR-260003](../../requirements/superseded/REQ-CR-260003.md) (no silent truncation of a bounded result
   set).
-- Related ADRs: [ADR-260001](../adr/ADR-260001.md) — this contract is the shape that ADR would
-  ratify and it moves with it; [ADR-260006](../adr/ADR-260006.md) (capability-adaptive use of an
+- Related ADRs: [ADR-260001](../../adr/superseded/ADR-260001.md) — this contract is the shape that ADR would
+  ratify and it moves with it; [ADR-260006](../../adr/superseded/ADR-260006.md) (capability-adaptive use of an
   evolving backend contract), which governs the `LiftM<YYYYMM>` seam.
-- Change requests (ICRs): [ICR-260001](../icr/ICR-260001.md) (the 25-cap this budget is argued
-  against), [ICR-260003](../icr/ICR-260003.md) (temporal filtering — what would retire
+- Change requests (ICRs): [ICR-260001](../../icr/ICR-260001.md) (the 25-cap this budget is argued
+  against), [ICR-260003](../../icr/ICR-260003.md) (temporal filtering — what would retire
   `LiftM<YYYYMM>`). Both `Open`; neither accepted by the provider. Batch read by uuid was
   considered and not filed — see ADR-260006's Decision — because the denormalised label keys in
   this shape already avoid needing it.
 - Related contract: [`crystord-graphql-contract.md`](crystord-graphql-contract.md) — the boundary
   this shape travels through and the source of every limit it is designed against.
-- Related epics: [EPIC-260001](../epics/EPIC-260001.md) (agree the workout domain model and
-  backend contract), [EPIC-260004](../epics/EPIC-260004.md) (upfront plan authoring),
-  [EPIC-260005](../epics/EPIC-260005.md) (today's workout and set logging).
-- Evidence: [`docs/backend/backend-user-guide.md`](../../../../backend/backend-user-guide.md) and
-  [`docs/backend/schema.graphql`](../../../../backend/schema.graphql), vendored at `9.3.0`;
+- Related epics: [EPIC-260001](../../epics/EPIC-260001.md) (agree the workout domain model and
+  backend contract), [EPIC-260004](../../epics/EPIC-260004.md) (upfront plan authoring),
+  [EPIC-260005](../../epics/EPIC-260005.md) (today's workout and set logging).
+- Evidence: [`docs/backend/backend-user-guide.md`](crystord-evidence/backend-user-guide.md) and
+  [`docs/backend/schema.graphql`](crystord-evidence/schema.graphql), vendored at `9.3.0`;
   engine `file:line` citations refer to the Crystord Engine working copy and are code-derived,
   not observed against a running server.

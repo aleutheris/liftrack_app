@@ -48,7 +48,7 @@ closing decision straight away.
 ## 7. Cross-References
 
 - Related epics / requirements: [EPIC-260007](../evolution/epics/EPIC-260007.md), [EPIC-260011](../evolution/epics/EPIC-260011.md)
-- Related ADRs: [ADR-260008](../evolution/adr/ADR-260008.md)
+- Related ADRs: [ADR-260008](../evolution/adr/superseded/ADR-260008.md)
 - Related ICRs / contracts: [ICR-260005](../evolution/icr/ICR-260005.md), [ICR-260006](../evolution/icr/ICR-260006.md)
 
 ## 8. Status

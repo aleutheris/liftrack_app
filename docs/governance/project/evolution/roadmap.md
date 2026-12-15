@@ -10,7 +10,7 @@ link it. Kept short by design.
 
 **Built:**
 - The engine (EPIC-260010), live at `engine.liftrack.eu/api`.
-- The thin app (EPIC-260011, in progress): a static Vite + React + TypeScript page on GitHub Pages
+- The thin app (EPIC-260011, closed 2026-12-15): a static Vite + React + TypeScript page on GitHub Pages
   that signs in, generates today's workout from the engine, logs each exercise and swaps one. The
   first slice's 12-week pager, its plan generator and its content files were removed on
   2026-12-11; `content/` keeps only the pictures and their credits.

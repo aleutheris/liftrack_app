@@ -13,8 +13,8 @@ export default defineConfig(({ command }) => {
   // tests fall back to a local engine.
   const engineUrl = checkEngineUrl(process.env[ENGINE_URL_VARIABLE] ?? (command === 'build' ? undefined : LOCAL_ENGINE_URL))
   return {
-    // Relative asset URLs, so one build works as a project site (/<repo>/) or on a custom domain.
-    // The hosting-target decision stays open in ADR-260002 / EPIC-260002.
+    // Relative asset URLs, so one build works as a project site (/<repo>/, as deployed) or on a custom
+    // domain (ADR-260009).
     base: './',
     plugins: [
       react(),

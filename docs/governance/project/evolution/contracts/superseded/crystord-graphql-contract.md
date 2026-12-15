@@ -1,6 +1,6 @@
 # Contract: `crystord-graphql-contract` — Crystord GraphQL boundary
 
-> **Withdrawn 2026-12-09** by the owner's decision recorded in [ADR-260009](../adr/ADR-260009.md): Liftrack no longer consumes Crystord Engine. Its successor is the engine's own GraphQL contract, recorded in `liftrack_engine`'s governance ([EPIC-260010](../epics/EPIC-260010.md)). Kept for audit; the file moves to `superseded/` once no active record references it ([EPIC-260011](../epics/EPIC-260011.md)).
+> **Withdrawn 2026-12-09** by the owner's decision recorded in [ADR-260009](../../adr/ADR-260009.md): Liftrack no longer consumes Crystord Engine. Its successor is the engine's own GraphQL contract, recorded in `liftrack_engine`'s governance ([EPIC-260010](../../epics/EPIC-260010.md)). Kept for audit; the file moves to `superseded/` once no active record references it ([EPIC-260011](../../epics/EPIC-260011.md)).
 
 A boundary contract — the standing agreement at the interface between the Liftrack web client and
 the Crystord Engine GraphQL API. Changes to it require an ICR (`framework.md` §3). Status values:
@@ -14,11 +14,11 @@ see `docs/governance/generic/process/artifact-model.md`.
 
 > **Status note (2026-09-12).** `Proposed` — drafted, agreed by nobody. Liftrack has no code and
 > has never called this API; the backend owner has not seen this record. Every signature below is
-> quoted from the vendored evidence in [`docs/backend/`](../../../../backend/) (schema `9.3.0`),
+> quoted from the vendored evidence in [`docs/backend/`](crystord-evidence/) (schema `9.3.0`),
 > cited as `schema.graphql:N` and `backend-user-guide.md:N`. Facts that are **not** in that
 > evidence are cited to the Crystord Engine working copy and are **code-derived, not observed
 > against a running server** — they are marked as such. Per
-> [`docs/backend/README.md`](../../../../backend/README.md) the vendored files are evidence, not
+> [`docs/backend/README.md`](crystord-evidence/README.md) the vendored files are evidence, not
 > authority: the authority is the running deployment, confirmed by `schemaInfo`. The first
 > handshake against that deployment (§V1) is what would move this record toward `Active`.
 
@@ -456,26 +456,26 @@ be provable against a live deployment with a disposable test account.
 
 ## Traceability
 
-- Related requirements: [REQ-CR-260001](../requirements/REQ-CR-260001.md) (consume the Crystord
-  contract unmodified), [REQ-CR-260002](../requirements/REQ-CR-260002.md) (browser-only secret
-  handling over an HTTPS backend origin), [REQ-CR-260003](../requirements/REQ-CR-260003.md) (no
+- Related requirements: [REQ-CR-260001](../../requirements/superseded/REQ-CR-260001.md) (consume the Crystord
+  contract unmodified), [REQ-CR-260002](../../requirements/REQ-CR-260002.md) (browser-only secret
+  handling over an HTTPS backend origin), [REQ-CR-260003](../../requirements/superseded/REQ-CR-260003.md) (no
   silent truncation of a bounded result set),
-  [REQ-FR-260001](../requirements/REQ-FR-260001.md) (account access and session lifecycle),
-  [REQ-FR-260005](../requirements/REQ-FR-260005.md) (durable persistence and retrieval).
-- Related ADRs: [ADR-260001](../adr/ADR-260001.md) (the domain mapping this boundary must carry),
-  [ADR-260004](../adr/ADR-260004.md) (schema-compatibility handshake and version pinning),
-  [ADR-260005](../adr/ADR-260005.md) (session token storage and re-authentication),
-  [ADR-260006](../adr/ADR-260006.md) (capability-adaptive use of an evolving backend contract).
-- Change requests (ICRs): [ICR-260001](../icr/ICR-260001.md),
-  [ICR-260003](../icr/ICR-260003.md) — both `Open`, both drafted by Liftrack as a consumer, neither
+  [REQ-FR-260001](../../requirements/REQ-FR-260001.md) (account access and session lifecycle),
+  [REQ-FR-260005](../../requirements/REQ-FR-260005.md) (durable persistence and retrieval).
+- Related ADRs: [ADR-260001](../../adr/superseded/ADR-260001.md) (the domain mapping this boundary must carry),
+  [ADR-260004](../../adr/superseded/ADR-260004.md) (schema-compatibility handshake and version pinning),
+  [ADR-260005](../../adr/superseded/ADR-260005.md) (session token storage and re-authentication),
+  [ADR-260006](../../adr/superseded/ADR-260006.md) (capability-adaptive use of an evolving backend contract).
+- Change requests (ICRs): [ICR-260001](../../icr/ICR-260001.md),
+  [ICR-260003](../../icr/ICR-260003.md) — both `Open`, both drafted by Liftrack as a consumer, neither
   submitted to or accepted by the provider.
 - Related contract: [`liftrack-atom-shape-contract.md`](liftrack-atom-shape-contract.md) — the
   data shape Liftrack writes **through** this boundary; it is constrained by §5 and validated by
   none of it.
-- Related epics: [EPIC-260001](../epics/EPIC-260001.md) (agree the domain model and backend
-  contract), [EPIC-260006](../epics/EPIC-260006.md) (raise Liftrack's read-pattern needs into the
+- Related epics: [EPIC-260001](../../epics/EPIC-260001.md) (agree the domain model and backend
+  contract), [EPIC-260006](../../epics/EPIC-260006.md) (raise Liftrack's read-pattern needs into the
   Crystord contract).
-- Evidence: [`docs/backend/schema.graphql`](../../../../backend/schema.graphql) and
-  [`docs/backend/backend-user-guide.md`](../../../../backend/backend-user-guide.md), both vendored
+- Evidence: [`docs/backend/schema.graphql`](crystord-evidence/schema.graphql) and
+  [`docs/backend/backend-user-guide.md`](crystord-evidence/backend-user-guide.md), both vendored
   at `9.3.0`; engine `file:line` citations refer to the Crystord Engine working copy and are
   code-derived, not observed.
