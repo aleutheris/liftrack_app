@@ -137,8 +137,8 @@ way GitHub Pages serves a project site, on a 360 × 640 touch screen, and starts
 port 5685 with a fresh data folder. Whatever address the build was made with, the page's requests to
 it go to that local engine, and any other request that would leave the machine fails the test, so a
 run never touches the live engine. Each test starts with no saved workouts; the engine serves the
-demo user's settings with one exercise given a range of reps and the light label, so both can be
-seen. Some tests hold, cut off or answer a request to the engine themselves (`e2e/engine-stub.ts`).
+demo user's settings with one exercise with a side given a range of reps and the light label, so one
+card shows all three (the demo has ranges and light exercises, but none with a side). Some tests hold, cut off or answer a request to the engine themselves (`e2e/engine-stub.ts`).
 Each active requirement names the checks that verify it, under "Verified by". By file:
 
 - `sign-in.spec.ts`: the empty form, sign-in that lasts a reload, a wrong password, a sign-in lost

@@ -45,8 +45,9 @@ export function demoAccount(): Account {
 }
 
 /**
- * The exercise the run's settings give a range of reps (10–12, per leg) and the light label: the demo
- * settings hold neither a range nor a light exercise with a side, and REQ-FR-260003 asks to see both.
+ * The exercise the run's settings give a range of reps (10–12, per leg) and the light label, so one card
+ * shows all three that REQ-FR-260003 names. The demo settings have ranges (four shoulder exercises) but
+ * none on an exercise with a side, and no light exercise with a side.
  */
 export const RANGED_EXERCISE = { id: 'bulgarian-split-squat', reps: 10, repsMax: 12, per: 'leg' } as const
 
