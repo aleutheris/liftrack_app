@@ -1,11 +1,11 @@
 import type { Request } from '@playwright/test'
 import { BUILD_ENGINE_URL, demoAccount, SITE_ORIGIN } from './environment'
 import { expect, test } from './fixtures'
-import { card, pageToken, signInAndGenerate } from './today-page'
+import { card, engineToday, pageToken, signInAndGenerate, swapTree } from './today-page'
 
 // REQ-OR-260001's network trace and REQ-CR-260002's token and page-policy rules, in the browser.
 
-test('a whole session asks only the site and the engine, and the token is in no address and no console message', async ({ page }) => {
+test('a whole session asks only the site and the engine, and the token is in no address and no console message', async ({ page, request }) => {
   const addresses: string[] = []
   const messages: string[] = []
   page.on('request', (sent: Request) => addresses.push(sent.url()))
@@ -14,7 +14,15 @@ test('a whole session asks only the site and the engine, and the token is in no 
   const view = await signInAndGenerate(page)
   const token = await pageToken(page)
   const second = card(view.exercises.nth(1))
+  // An exercise chosen by hand: where Swap opens depends on the day's workout, and may offer nothing.
+  const inWorkout = new Set(((await engineToday(page, request)).workout?.exercises ?? []).map((row) => row.exercise.id))
+  const target = (await swapTree(page, request))
+    .flatMap((g) => g.muscles.flatMap((m) => m.exercises.filter((e) => !e.parked && !inWorkout.has(e.id)).map((e) => ({ group: g.id, muscle: m.id, exercise: e.id }))))[0]
+  if (!target) throw new Error('the tree has no free exercise')
   await second.swap.click()
+  await second.group.selectOption(target.group)
+  await second.muscle.selectOption(target.muscle)
+  await second.exercise.selectOption(target.exercise)
   await second.swapIn.click()
   await expect(second.swapIn).toBeHidden()
   await card(view.exercises.first()).save.click()
